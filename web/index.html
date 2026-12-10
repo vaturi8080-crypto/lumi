@@ -13,7 +13,7 @@
    PICTURE: subject tiles + the narrated lesson video player
    COLOUR and TYPE: paper white / night desk, lamp blue #2f6bff, warm lamp #ffb020; Rubik 800/400
    LAYOUT: app bar, bottom nav on phones, cards in a 1240 column */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0f1115);--ink:light-dark(#141a26,#eef0f4);--card:light-dark(#ffffff,#181b22);--soft:light-dark(#eef2fb,#1f2430);--line:light-dark(#e3e0d8,#2a2f3a);--mute:light-dark(#646b78,#9aa2b1);--blue:#2f6bff;--lamp:#ffb020;--ok:#16a34a;--bad:#dc2626}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0c0c0d);--ink:light-dark(#141a26,#ededef);--card:light-dark(#ffffff,#161617);--soft:light-dark(#eef2fb,#1f1f22);--line:light-dark(#e3e0d8,#2b2b2f);--mute:light-dark(#646b78,#9b9ba3);--blue:#2f6bff;--lamp:#ffb020;--ok:#16a34a;--bad:#dc2626}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
@@ -177,14 +177,14 @@ h2,.serif{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;font-we
 @media(min-width:1000px){
  body{padding-inline-start:272px}
  .bar{display:none}
- .sidenav{display:flex;flex-direction:column;position:fixed;inset-block:0;inset-inline-start:0;width:272px;background:light-dark(#efece5,#14161b);border-inline-end:1px solid var(--line);padding:14px 12px;gap:2px;z-index:20}
+ .sidenav{display:flex;flex-direction:column;position:fixed;inset-block:0;inset-inline-start:0;width:272px;background:light-dark(#efece5,#111112);border-inline-end:1px solid var(--line);padding:14px 12px;gap:2px;z-index:20}
  main{padding-bottom:40px}
 }
 .sidenav .logo{padding:4px 8px 14px}
 .newc{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px;width:100%}
 .newc svg{width:18px;height:18px}
 .sn{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:10px;border:0;background:none;color:var(--ink);text-align:start;width:100%}
-.sn:hover,.sn[aria-current=page]{background:light-dark(#e2ded4,#21242c)}
+.sn:hover,.sn[aria-current=page]{background:light-dark(#e2ded4,#232326)}
 .sn svg{width:18px;height:18px;flex:none;color:var(--mute)}
 .snh{font-size:12px;color:var(--mute);margin:18px 12px 4px;font-weight:500}
 .snl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1px;min-height:0}
@@ -214,7 +214,7 @@ h2,.serif{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;font-we
 .chatwrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 170px)}
 .chatwrap .msgs{flex:1;max-height:none;min-height:0;overflow:visible;padding:6px 0 22px;gap:24px;display:flex;flex-direction:column}
 .msg.u{align-self:flex-end;max-width:min(82%,600px)}
-.msg.u .txt{background:light-dark(#ebe7de,#22262f);padding:10px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u .txt{background:light-dark(#ebe7de,#232326);padding:10px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.u img{max-width:220px;border-radius:12px;display:block;margin-bottom:6px;margin-inline-start:auto}
 .msg.a{display:flex;gap:12px;align-items:flex-start}
 .msg.a .av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:2px}.msg.a .av svg{width:22px;height:22px}
@@ -253,7 +253,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>ymd(new Date());const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
 
 /* ---------- strings ---------- */
-const EN={newChat:'New chat',helpQ:'How can I help you learn today?',aiNote:'Lumi can make mistakes. Double-check important facts.',readAloud:'Read aloud',chips:["Make me a lesson on Newton's laws",'Explain photosynthesis simply','Quiz me on fractions','Help me plan a week of studying for a test'],themeL:'Colors',themes:['Mint','Sunset','Grape','Ocean'],stopRead:'Stop reading',voiceL:'Narrator voice',voices:['Warm','Light','Clear','Deep'],speedL:'Speed',speeds:['Slow','Normal','Fast'],tryVoice:'Play a sample',sampleLine:'Hi! This is how I will read your lessons to you.',prepTopic:'Prepare the whole topic in advance',prepping:(d,n)=>`Preparing in advance ${d}/${n}…`,readyAll:'Whole topic ready ✓',ready:'Ready',home:'Home',lib:'Library',work:'Work',chat:'Ask Lumi',logo:'Lumi',
+const EN={modeL:'Appearance',modes:['Dark','Light'],newChat:'New chat',helpQ:'How can I help you learn today?',aiNote:'Lumi can make mistakes. Double-check important facts.',readAloud:'Read aloud',chips:["Make me a lesson on Newton's laws",'Explain photosynthesis simply','Quiz me on fractions','Help me plan a week of studying for a test'],themeL:'Colors',themes:['Mint','Sunset','Grape','Ocean'],stopRead:'Stop reading',voiceL:'Narrator voice',voices:['Warm','Light','Clear','Deep'],speedL:'Speed',speeds:['Slow','Normal','Fast'],tryVoice:'Play a sample',sampleLine:'Hi! This is how I will read your lessons to you.',prepTopic:'Prepare the whole topic in advance',prepping:(d,n)=>`Preparing in advance ${d}/${n}…`,readyAll:'Whole topic ready ✓',ready:'Ready',home:'Home',lib:'Library',work:'Work',chat:'Ask Lumi',logo:'Lumi',
 greet:(h,n)=>`${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${n?', '+n:''}!`,heroQ:'What shall we learn today?',
 heroP:'Pick a subject from the library, or type any topic and Lumi will build a lesson with a video, explanation, quiz and flashcards.',
 freePh:'Any topic: black holes, how to write a résumé…',make:'Create lesson',
@@ -283,7 +283,7 @@ chatPh:'Ask Lumi anything…',send:'Send',attach:'Attach image',talk:'Talk to Lu
 hello:n=>`Hi${n?' '+n:''}, I'm Lumi! Ask me anything, attach a photo of an exercise, or ask me to explain a topic. You can also talk to me out loud.`,
 obHi:'Welcome to Lumi',obP:'Your personal tutor for every subject and grade, with a video for every topic.',obLang:'Which language do you want to learn in?',obName:"What's your name?",obNamePh:'Your name (optional)',obGrade:'Which grade are you in?',obGo:"Let's start"};
 const D={
-he:{newChat:'שיחה חדשה',helpQ:'איך אפשר לעזור לך ללמוד היום?',aiNote:'Lumi יכול לטעות. כדאי לבדוק עובדות חשובות.',readAloud:'הקרא',chips:['הכן לי שיעור על חוקי ניוטון','הסבר לי בפשטות מה זו פוטוסינתזה','בחן אותי על שברים','עזור לי לתכנן שבוע של למידה למבחן'],themeL:'צבעים',themes:['מנטה','שקיעה','ענבים','אוקיינוס'],stopRead:'עצור הקראה',voiceL:'קול הקריין',voices:['חם','קליל','צלול','עמוק'],speedL:'מהירות',speeds:['איטי','רגיל','מהיר'],tryVoice:'השמע דוגמה',sampleLine:'שלום! ככה אני אקריא לכם את השיעורים.',prepTopic:'הכן את כל הנושא מראש',prepping:(d,n)=>`מכין מראש ${d}/${n}…`,readyAll:'כל הנושא מוכן ✓',ready:'מוכן',home:'בית',lib:'ספרייה',work:'עבודה',chat:'Lumi',logo:'Lumi',
+he:{modeL:'מצב תצוגה',modes:['כהה','בהיר'],newChat:'שיחה חדשה',helpQ:'איך אפשר לעזור לך ללמוד היום?',aiNote:'Lumi יכול לטעות. כדאי לבדוק עובדות חשובות.',readAloud:'הקרא',chips:['הכן לי שיעור על חוקי ניוטון','הסבר לי בפשטות מה זו פוטוסינתזה','בחן אותי על שברים','עזור לי לתכנן שבוע של למידה למבחן'],themeL:'צבעים',themes:['מנטה','שקיעה','ענבים','אוקיינוס'],stopRead:'עצור הקראה',voiceL:'קול הקריין',voices:['חם','קליל','צלול','עמוק'],speedL:'מהירות',speeds:['איטי','רגיל','מהיר'],tryVoice:'השמע דוגמה',sampleLine:'שלום! ככה אני אקריא לכם את השיעורים.',prepTopic:'הכן את כל הנושא מראש',prepping:(d,n)=>`מכין מראש ${d}/${n}…`,readyAll:'כל הנושא מוכן ✓',ready:'מוכן',home:'בית',lib:'ספרייה',work:'עבודה',chat:'Lumi',logo:'Lumi',
 greet:(h,n)=>`${h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}${n?', '+n:''}!`,heroQ:'מה נלמד היום?',
 heroP:'בחרו מקצוע מהספרייה, או כתבו כל נושא ולומי יכין שיעור עם סרטון, הסבר, בוחן וכרטיסיות.',
 freePh:'כל נושא: חורים שחורים, איך כותבים קורות חיים…',make:'צור שיעור',
@@ -324,7 +324,7 @@ const LN={he:'Hebrew',us:'American English (US spelling and vocabulary)',gb:'Bri
 const CURR={he:'the Israeli Ministry of Education curriculum',us:'US standards (Common Core, NGSS and typical state curricula)',gb:'the UK National Curriculum, GCSE and A-level specifications'};
 const LC={he:'he',us:'en-US',gb:'en-GB'};
 const THEMES=[['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
-function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style;r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[0]}
+function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style,dark=DB.mode!=='light';r.colorScheme=dark?'dark':'light';r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0c0c0d':t[0]}
 const VOICES=['buttery','airy','glassy','rounded'],RATES=[0.85,1,1.2];const vopt=()=>({voice:VOICES[DB.voice||0],rate:RATES[DB.rate==null?1:DB.rate]});
 const SUBJ=[
 {id:'math',g:'π',c:'#2f6bff',min:0,max:12,n:{he:'מתמטיקה',us:'Math',gb:'Maths'}},
@@ -332,7 +332,7 @@ const SUBJ=[
 {id:'phys',g:'F=ma',c:'#7c3aed',min:9,max:12,n:{he:'פיזיקה',us:'Physics',gb:'Physics'}},
 {id:'chem',g:'H₂O',c:'#0891b2',min:9,max:12,n:{he:'כימיה',us:'Chemistry',gb:'Chemistry'}},
 {id:'bio',g:'DNA',c:'#16a34a',min:9,max:12,n:{he:'ביולוגיה',us:'Biology',gb:'Biology'}},
-{id:'cs',g:'</>',c:'#1f2937',min:6,max:12,n:{he:'מדעי המחשב',us:'Computer Science',gb:'Computing'}},
+{id:'cs',g:'</>',c:'#3b4a63',min:6,max:12,n:{he:'מדעי המחשב',us:'Computer Science',gb:'Computing'}},
 {id:'eng',g:'Aa',c:'#db2777',min:2,max:12,n:{he:'אנגלית',us:'English Language Arts',gb:'English'}},
 {id:'heb',g:'אב',c:'#ea580c',min:0,max:12,only:'he',n:{he:'לשון והבעה'}},
 {id:'tnk',g:'תנ״ך',c:'#a16207',min:1,max:12,only:'he',n:{he:'תנ״ך'}},
@@ -631,6 +631,7 @@ function renderOb(){const was=LANG;LANG=obLang;$('#ob').innerHTML=`<div class="o
   <label>${esc(T('obLang'))}</label><div class="langs">${[['he','עברית (ישראל)'],['us','English (US)'],['gb','English (UK)']].map(([k,n])=>`<button data-act="oblang" data-l="${k}" aria-pressed="${k===obLang}">${n}</button>`).join('')}</div>
   <label for="obname">${esc(T('obName'))}</label><input class="in" id="obname" placeholder="${esc(T('obNamePh'))}" value="${esc(DB.name)}">
   <label>${esc(T('obGrade'))}</label>${gradeChips(obGrade,'obgrade')}
+  <label>${esc(T('modeL'))}</label><div class="grades" style="justify-content:center">${T('modes').map((v,i)=>`<button data-act="obmode" data-i="${i}" aria-pressed="${(DB.mode==='light'?1:0)===i}">${esc(v)}</button>`).join('')}</div>
   <label>${esc(T('themeL'))}</label><div class="swrow">${THEMES.map((t,i)=>`<button class="sw" data-act="obtheme" data-i="${i}" aria-pressed="${(DB.theme||0)===i}" style="--a:${t[0]};--b:${t[1]}"><i></i>${esc(T('themes')[i])}</button>`).join('')}</div>
   ${TTS?`<label>${esc(T('voiceL'))}</label><div class="langs" style="grid-template-columns:1fr 1fr;margin:0">${T('voices').map((v,i)=>`<button data-act="obvoice" data-i="${i}" aria-pressed="${(DB.voice||0)===i}">${esc(v)}</button>`).join('')}</div>
   <label>${esc(T('speedL'))}</label><div class="grades" style="justify-content:center">${T('speeds').map((v,i)=>`<button data-act="obrate" data-i="${i}" aria-pressed="${(DB.rate==null?1:DB.rate)===i}">${esc(v)}</button>`).join('')}</div>
@@ -658,6 +659,7 @@ function act(a,el){const d=el?el.dataset:{};switch(a){
  case 'hsend':{const q=$('#hq').value.trim();if(!q){$('#hq').focus();return}go('chat');$('#cq').value=q;csend();break}
  case 'chip':go('chat');$('#cq').value=d.q;csend();break;
  case 'stopread':stopVideo();if(TTS)TTS.stop();el.hidden=true;break;
+ case 'obmode':{const nm=$('#obname').value;DB.mode=d.i==='1'?'light':'dark';store();applyTheme();renderOb();$('#obname').value=nm;break}
  case 'obtheme':{const nm=$('#obname').value;DB.theme=+d.i;store();applyTheme();renderOb();$('#obname').value=nm;drawFrame();break}
  case 'spk':speakOn=!speakOn;el.classList.toggle('on',speakOn);el.setAttribute('aria-pressed',speakOn);if(!speakOn&&TTS)TTS.stop();break;
  case 'mic':if(!DICT)return;if(listening){DICT.stop().catch(()=>{});return}base=$('#cq').value?$('#cq').value+' ':'';voice=true;DICT.start().catch(e=>{voice=false;if(e&&e.code==='not_granted')el.hidden=true});break;
