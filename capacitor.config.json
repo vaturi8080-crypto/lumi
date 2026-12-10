@@ -1,6 +1,6 @@
 {
   "appId": "app.lumi.learn",
-  "appName": "Lumi",
+  "appName": "Lumi_LI",
   "webDir": "www",
   "android": { "allowMixedContent": false },
   "plugins": {}
