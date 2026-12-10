@@ -52,7 +52,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 1
  .nav button{flex-direction:column;gap:2px;font-size:12px;padding:4px 8px;min-width:64px}.tools-r{margin-inline-start:auto}}
 </style>
 <header class="bar"><div class="bar-in">
-  <button class="logo" data-act="go" data-v="home" aria-label="Lumi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="#ffb020"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="#2f6bff"/></svg><span id="logoT">Lumi</span></button>
+  <button class="logo" data-act="go" data-v="home" aria-label="Lumi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg><span id="logoT">Lumi</span></button>
   <nav class="nav" id="nav"></nav>
   <div class="tools-r">
     <select id="lang" aria-label="Language"><option value="he">עברית</option><option value="us">English (US)</option><option value="gb">English (UK)</option></select>
@@ -172,7 +172,10 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 1
 .obc label{display:block;font-weight:700;margin:14px 0 8px;text-align:start}
 </style>
 
+<button id="stopf" class="stopf" data-act="stopread" hidden></button>
 <main id="main"></main>
+<style>.stopf{position:fixed;z-index:40;inset-inline-end:16px;bottom:calc(92px + env(safe-area-inset-bottom));min-height:48px;padding:0 18px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}@media(min-width:761px){.stopf{bottom:24px}}
+.swrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sw{min-height:66px;border:2px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700}.sw i{width:38px;height:18px;border-radius:99px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}.sw[aria-pressed=true]{border-color:var(--ink)}</style>
 <div id="ob"></div>
 
 <script src="config.js"></script>
@@ -187,7 +190,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>ymd(new Date());const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
 
 /* ---------- strings ---------- */
-const EN={voiceL:'Narrator voice',voices:['Warm','Light','Clear','Deep'],speedL:'Speed',speeds:['Slow','Normal','Fast'],tryVoice:'Play a sample',sampleLine:'Hi! This is how I will read your lessons to you.',prepTopic:'Prepare the whole topic in advance',prepping:(d,n)=>`Preparing in advance ${d}/${n}…`,readyAll:'Whole topic ready ✓',ready:'Ready',report:'Report inappropriate content',reported:'Thanks! Your report was sent and we will review it.',home:'Home',lib:'Library',work:'Work',chat:'Ask Lumi',logo:'Lumi',
+const EN={themeL:'Colors',themes:['Mint','Sunset','Grape','Ocean'],stopRead:'Stop reading',voiceL:'Narrator voice',voices:['Warm','Light','Clear','Deep'],speedL:'Speed',speeds:['Slow','Normal','Fast'],tryVoice:'Play a sample',sampleLine:'Hi! This is how I will read your lessons to you.',prepTopic:'Prepare the whole topic in advance',prepping:(d,n)=>`Preparing in advance ${d}/${n}…`,readyAll:'Whole topic ready ✓',ready:'Ready',report:'Report inappropriate content',reported:'Thanks! Your report was sent and we will review it.',home:'Home',lib:'Library',work:'Work',chat:'Ask Lumi',logo:'Lumi',
 greet:(h,n)=>`${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${n?', '+n:''}!`,heroQ:'What shall we learn today?',
 heroP:'Pick a subject from the library, or type any topic and Lumi will build a lesson with a video, explanation, quiz and flashcards.',
 freePh:'Any topic: black holes, how to write a résumé…',make:'Create lesson',
@@ -217,7 +220,7 @@ chatPh:'Ask Lumi anything…',send:'Send',attach:'Attach image',talk:'Talk to Lu
 hello:n=>`Hi${n?' '+n:''}, I'm Lumi! Ask me anything, attach a photo of an exercise, or ask me to explain a topic. You can also talk to me out loud.`,
 obHi:'Welcome to Lumi',obP:'Your personal tutor for every subject and grade, with a video for every topic.',obLang:'Which language do you want to learn in?',obName:"What's your name?",obNamePh:'Your name (optional)',obGrade:'Which grade are you in?',obGo:"Let's start"};
 const D={
-he:{voiceL:'קול הקריין',voices:['חם','קליל','צלול','עמוק'],speedL:'מהירות',speeds:['איטי','רגיל','מהיר'],tryVoice:'השמע דוגמה',sampleLine:'שלום! ככה אני אקריא לכם את השיעורים.',prepTopic:'הכן את כל הנושא מראש',prepping:(d,n)=>`מכין מראש ${d}/${n}…`,readyAll:'כל הנושא מוכן ✓',ready:'מוכן',report:'דיווח על תוכן לא מתאים',reported:'תודה! הדיווח נשלח ואנחנו נבדוק אותו.',home:'בית',lib:'ספרייה',work:'עבודה',chat:'Lumi',logo:'Lumi',
+he:{themeL:'צבעים',themes:['מנטה','שקיעה','ענבים','אוקיינוס'],stopRead:'עצור הקראה',voiceL:'קול הקריין',voices:['חם','קליל','צלול','עמוק'],speedL:'מהירות',speeds:['איטי','רגיל','מהיר'],tryVoice:'השמע דוגמה',sampleLine:'שלום! ככה אני אקריא לכם את השיעורים.',prepTopic:'הכן את כל הנושא מראש',prepping:(d,n)=>`מכין מראש ${d}/${n}…`,readyAll:'כל הנושא מוכן ✓',ready:'מוכן',report:'דיווח על תוכן לא מתאים',reported:'תודה! הדיווח נשלח ואנחנו נבדוק אותו.',home:'בית',lib:'ספרייה',work:'עבודה',chat:'Lumi',logo:'Lumi',
 greet:(h,n)=>`${h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}${n?', '+n:''}!`,heroQ:'מה נלמד היום?',
 heroP:'בחרו מקצוע מהספרייה, או כתבו כל נושא ולומי יכין שיעור עם סרטון, הסבר, בוחן וכרטיסיות.',
 freePh:'כל נושא: חורים שחורים, איך כותבים קורות חיים…',make:'צור שיעור',
@@ -257,6 +260,8 @@ gb:{...EN,freePh:'Any topic: black holes, how to write a CV…',goalN:'A lesson,
 const LN={he:'Hebrew',us:'American English (US spelling and vocabulary)',gb:'British English (UK spelling and vocabulary, e.g. colour, organise, maths, revise)'};
 const CURR={he:'the Israeli Ministry of Education curriculum',us:'US standards (Common Core, NGSS and typical state curricula)',gb:'the UK National Curriculum, GCSE and A-level specifications'};
 const LC={he:'he',us:'en-US',gb:'en-GB'};
+const THEMES=[['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
+function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style;r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[0]}
 const VOICES=['buttery','airy','glassy','rounded'],RATES=[0.85,1,1.2];const vopt=()=>({voice:VOICES[DB.voice||0],rate:RATES[DB.rate==null?1:DB.rate]});
 const SUBJ=[
 {id:'math',g:'π',c:'#2f6bff',min:0,max:12,n:{he:'מתמטיקה',us:'Math',gb:'Maths'}},
@@ -299,7 +304,7 @@ const isRTL=l=>l==='he';
 
 /* ---------- chrome ---------- */
 const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',lib:'<path d="M4 4h5v16H4zM10 4h4v16h-4zM15.5 5l4-1 3 15-4 1z"/>',work:'<path d="M4 7h16v12H4zM9 7V4h6v3M4 12h16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>'};
-function chrome(){document.documentElement.lang=LC[LANG];document.documentElement.dir=isRTL(LANG)?'rtl':'ltr';document.title=T('logo');$('#logoT').textContent=T('logo');$('#lang').value=LANG;
+function chrome(){applyTheme();document.documentElement.lang=LC[LANG];document.documentElement.dir=isRTL(LANG)?'rtl':'ltr';document.title=T('logo');$('#logoT').textContent=T('logo');$('#lang').value=LANG;
   $('#nav').innerHTML=['home','lib','work','chat'].map(v=>`<button data-act="go" data-v="${v}" ${S.view===v||(v==='lib'&&S.view==='lesson')?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICO[v]}</svg>${esc(T(v))}</button>`).join('');
   $('#prof').textContent=`${DB.name?DB.name+' · ':''}${gname(DB.grade)} · ${DB.xp} ★`}
 function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
@@ -443,18 +448,18 @@ function drawFrame(){const cv=$('#lc'),L=S.lesson;if(!cv||!L)return;const c=cv.g
   const g=c.createLinearGradient(W,0,0,H);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='rgba(255,255,255,.06)';for(let k=0;k<5;k++){c.beginPath();c.arc(W*(.15+.18*k)+Math.sin(t*.5+k)*20,H*(.2+.15*(k%3))+Math.cos(t*.4+k)*20,60+k*25,0,7);c.fill()}
   c.fillStyle='rgba(255,255,255,.75)';c.font='500 24px Rubik';c.textAlign=AS;c.fillText(L.title.slice(0,60),MX(W-48),44);c.textAlign=AE;c.fillText(`${V.i+1}/${L.scenes.length}`,MX(48),44);
-  const a=E(t/.6);c.globalAlpha=a;c.fillStyle='#fff';c.font='800 58px Rubik';c.textAlign='center';c.fillText(s.h,W/2,130+(1-a)*30);c.globalAlpha=1;c.fillStyle='#ffb020';c.fillRect(W/2-50*a,175,100*a,6);
+  const a=E(t/.6);c.globalAlpha=a;c.fillStyle='#fff';c.font='800 58px Rubik';c.textAlign='center';c.fillText(s.h,W/2,130+(1-a)*30);c.globalAlpha=1;c.fillStyle=ACC();c.fillRect(W/2-50*a,175,100*a,6);
   const it=s.items||[],top=215,bot=V.cc?560:650;
-  if(s.visual==='big'){const b=E((t-.5)/.6);c.globalAlpha=b;c.font='800 140px Rubik';c.fillStyle='#ffb020';c.fillText(it[0]||'',W/2,top+(bot-top)*.4+(1-b)*40);c.font='500 34px Rubik';c.fillStyle='#fff';wrap(c,it[1]||'',W*.7).slice(0,2).forEach((l,k)=>c.fillText(l,W/2,top+(bot-top)*.82+k*44));c.globalAlpha=1}
+  if(s.visual==='big'){const b=E((t-.5)/.6);c.globalAlpha=b;c.font='800 140px Rubik';c.fillStyle=ACC();c.fillText(it[0]||'',W/2,top+(bot-top)*.4+(1-b)*40);c.font='500 34px Rubik';c.fillStyle='#fff';wrap(c,it[1]||'',W*.7).slice(0,2).forEach((l,k)=>c.fillText(l,W/2,top+(bot-top)*.82+k*44));c.globalAlpha=1}
   else if(s.visual==='compare'){[0,1].forEach(k=>{const b=E((t-.5-k*.5)/.6),w=480,x=(k===0)===R?W/2+20:W/2-20-w,y=top+10;c.globalAlpha=b;c.fillStyle='rgba(255,255,255,.12)';rr(c,x,y+(1-b)*30,w,bot-top-20,24);c.fill();
-    const parts=String(it[k]||'').split(':'),hd=parts.length>1?parts[0]:'',body=parts.length>1?parts.slice(1).join(':'):parts[0];c.fillStyle='#ffb020';c.font='800 40px Rubik';c.fillText(hd,x+w/2,y+70);c.fillStyle='#fff';c.font='500 32px Rubik';wrap(c,body,w-60).slice(0,4).forEach((l,j)=>c.fillText(l,x+w/2,y+(hd?140:100)+j*44));c.globalAlpha=1})}
+    const parts=String(it[k]||'').split(':'),hd=parts.length>1?parts[0]:'',body=parts.length>1?parts.slice(1).join(':'):parts[0];c.fillStyle=ACC();c.font='800 40px Rubik';c.fillText(hd,x+w/2,y+70);c.fillStyle='#fff';c.font='500 32px Rubik';wrap(c,body,w-60).slice(0,4).forEach((l,j)=>c.fillText(l,x+w/2,y+(hd?140:100)+j*44));c.globalAlpha=1})}
   else if(s.visual==='steps'){const n=Math.max(1,it.length),gap=40,w=(W-96-gap*(n-1))/n,y=top+(bot-top)/2-80;it.forEach((x,k)=>{const b=E((t-.5-k*.45)/.5),bx=R?W-48-w-(w+gap)*k:48+(w+gap)*k;c.globalAlpha=b;c.fillStyle='rgba(255,255,255,.14)';rr(c,bx,y+(1-b)*30,w,160,22);c.fill();
-    c.fillStyle='#ffb020';c.beginPath();c.arc(bx+w/2,y,26,0,7);c.fill();c.fillStyle='#1a1200';c.font='800 28px Rubik';c.fillText(k+1,bx+w/2,y+2);c.fillStyle='#fff';c.font='700 28px Rubik';wrap(c,x,w-30).slice(0,3).forEach((l,j)=>c.fillText(l,bx+w/2,y+70+j*36));
-    if(k<n-1){const a0=R?bx-8:bx+w+8,a1=R?bx-gap+8:bx+w+gap-8,dh=R?10:-10;c.strokeStyle='#ffb020';c.lineWidth=5;c.beginPath();c.moveTo(a0,y+80);c.lineTo(a1,y+80);c.moveTo(a1+dh,y+70);c.lineTo(a1,y+80);c.lineTo(a1+dh,y+90);c.stroke()}c.globalAlpha=1})}
-  else{it.forEach((x,k)=>{const b=E((t-.5-k*.45)/.5),y=top+30+k*80,bw=780,bx=W/2-bw/2+(1-b)*(R?60:-60);c.globalAlpha=b;c.fillStyle='rgba(255,255,255,.12)';rr(c,bx,y-30,bw,64,18);c.fill();const cx=R?bx+bw-38:bx+38;c.fillStyle='#ffb020';c.beginPath();c.arc(cx,y+2,20,0,7);c.fill();c.fillStyle='#1a1200';c.font='800 22px Rubik';c.textAlign='center';c.fillText(k+1,cx,y+3);
+    c.fillStyle=ACC();c.beginPath();c.arc(bx+w/2,y,26,0,7);c.fill();c.fillStyle='#1a1200';c.font='800 28px Rubik';c.fillText(k+1,bx+w/2,y+2);c.fillStyle='#fff';c.font='700 28px Rubik';wrap(c,x,w-30).slice(0,3).forEach((l,j)=>c.fillText(l,bx+w/2,y+70+j*36));
+    if(k<n-1){const a0=R?bx-8:bx+w+8,a1=R?bx-gap+8:bx+w+gap-8,dh=R?10:-10;c.strokeStyle=ACC();c.lineWidth=5;c.beginPath();c.moveTo(a0,y+80);c.lineTo(a1,y+80);c.moveTo(a1+dh,y+70);c.lineTo(a1,y+80);c.lineTo(a1+dh,y+90);c.stroke()}c.globalAlpha=1})}
+  else{it.forEach((x,k)=>{const b=E((t-.5-k*.45)/.5),y=top+30+k*80,bw=780,bx=W/2-bw/2+(1-b)*(R?60:-60);c.globalAlpha=b;c.fillStyle='rgba(255,255,255,.12)';rr(c,bx,y-30,bw,64,18);c.fill();const cx=R?bx+bw-38:bx+38;c.fillStyle=ACC();c.beginPath();c.arc(cx,y+2,20,0,7);c.fill();c.fillStyle='#1a1200';c.font='800 22px Rubik';c.textAlign='center';c.fillText(k+1,cx,y+3);
     c.fillStyle='#fff';c.font='700 32px Rubik';c.textAlign=AS;c.fillText(x,R?bx+bw-76:bx+76,y+2);c.textAlign='center';c.globalAlpha=1})}
   if(V.cc&&s.narration){c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,590,W,124);c.fillStyle='#fff';c.font='500 28px Rubik';c.textAlign='center';const ls=wrap(c,s.narration,W-140),ph=Math.min(Math.max(0,ls.length-2),Math.floor(t/4.5)*2);ls.slice(ph,ph+2).forEach((l,k)=>c.fillText(l,W/2,632+k*40))}
-  const pw=W*(V.i+1)/L.scenes.length;c.fillStyle='rgba(255,255,255,.2)';c.fillRect(0,H-6,W,6);c.fillStyle='#ffb020';c.fillRect(R?W-pw:0,H-6,pw,6);
+  const pw=W*(V.i+1)/L.scenes.length;c.fillStyle='rgba(255,255,255,.2)';c.fillRect(0,H-6,W,6);c.fillStyle=ACC();c.fillRect(R?W-pw:0,H-6,pw,6);
   if(!V.playing&&V.mode!=='paused'&&t>2.5){c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(W/2,H/2,56,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(W/2-16,H/2-26);c.lineTo(W/2+28,H/2);c.lineTo(W/2-16,H/2+26);c.fill()}}
 function loop(){drawFrame();if(V.playing||(performance.now()-V.t0)<4000)V.raf=requestAnimationFrame(loop)}
 function setDots(){$$('#pdots button').forEach((b,k)=>b.classList.toggle('on',k<=V.i))}
@@ -464,8 +469,8 @@ function startFrom(i){stopVideo();const L=S.lesson,sc=L.scenes;V.playing=true;pl
   if(TTS){V.mode='tts';TTS.speak(sc.slice(i).map((s,k)=>({text:s.narration||s.h,id:String(i+k),language:LC[L.lang||LANG],...vopt()}))).then(()=>{if(V.mode==='tts'){endVideo();complete()}}).catch(()=>{if(V.mode==='tts')endVideo()})}
   else{V.mode='timer';const step=k=>{if(k>=sc.length){endVideo();complete();return}setScene(k);V.timer=setTimeout(()=>step(k+1),Math.max(4500,(sc[k].narration||'').split(/\s+/).length*420))};step(i)}}
 function endVideo(){V.playing=false;V.mode=null;playIcon(false);cancelAnimationFrame(V.raf);V.t0=performance.now()-3000;drawFrame()}
-function stopVideo(){clearTimeout(V.timer);const m=V.mode;V.mode=null;V.playing=false;if((m==='tts'||m==='paused')&&TTS)TTS.stop();playIcon(false)}
-function togglePlay(){if(!S.lesson)return;if(V.playing){if(V.mode==='tts'){TTS.pause();V.mode='paused';V.playing=false;playIcon(false)}else stopVideo()}else if(V.mode==='paused'){TTS.resume();V.mode='tts';V.playing=true;playIcon(true);loop()}else startFrom(V.i)}
+function stopVideo(){clearTimeout(V.timer);const m=V.mode;V.mode=null;V.playing=false;if(m&&TTS)try{TTS.stop()}catch(e){}playIcon(false);cancelAnimationFrame(V.raf);V.t0=performance.now()-3000;drawFrame()}
+function togglePlay(){if(!S.lesson)return;if(V.playing||V.mode)stopVideo();else startFrom(V.i)}
 function jump(i){i=Math.max(0,Math.min(S.lesson.scenes.length-1,i));if(V.playing||V.mode==='paused')startFrom(i);else setScene(i)}
 
 /* ---------- work ---------- */
@@ -527,11 +532,12 @@ async function flushReports(){const q=DB.pendingReports||[];if(!q.length)return;
 function sayTry(){if(!TTS)return;const was=LANG;LANG=obLang;const line=T('sampleLine');LANG=was;TTS.speak(line,{language:LC[obLang],...vopt()}).catch(()=>{})}
 /* ---------- onboarding ---------- */
 let obLang=LANG,obGrade=DB.grade;
-function renderOb(){const was=LANG;LANG=obLang;$('#ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true"><div class="obc" dir="${isRTL(obLang)?'rtl':'ltr'}"><svg width="72" height="72" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="#ffb020"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="#2f6bff"/></svg>
+function renderOb(){const was=LANG;LANG=obLang;$('#ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true"><div class="obc" dir="${isRTL(obLang)?'rtl':'ltr'}"><svg width="72" height="72" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg>
   <h2>${esc(T('obHi'))}</h2><p class="note" style="font-size:15px">${esc(T('obP'))}</p>
   <label>${esc(T('obLang'))}</label><div class="langs">${[['he','עברית (ישראל)'],['us','English (US)'],['gb','English (UK)']].map(([k,n])=>`<button data-act="oblang" data-l="${k}" aria-pressed="${k===obLang}">${n}</button>`).join('')}</div>
   <label for="obname">${esc(T('obName'))}</label><input class="in" id="obname" placeholder="${esc(T('obNamePh'))}" value="${esc(DB.name)}">
   <label>${esc(T('obGrade'))}</label>${gradeChips(obGrade,'obgrade')}
+  <label>${esc(T('themeL'))}</label><div class="swrow">${THEMES.map((t,i)=>`<button class="sw" data-act="obtheme" data-i="${i}" aria-pressed="${(DB.theme||0)===i}" style="--a:${t[0]};--b:${t[1]}"><i></i>${esc(T('themes')[i])}</button>`).join('')}</div>
   ${TTS?`<label>${esc(T('voiceL'))}</label><div class="langs" style="grid-template-columns:1fr 1fr;margin:0">${T('voices').map((v,i)=>`<button data-act="obvoice" data-i="${i}" aria-pressed="${(DB.voice||0)===i}">${esc(v)}</button>`).join('')}</div>
   <label>${esc(T('speedL'))}</label><div class="grades" style="justify-content:center">${T('speeds').map((v,i)=>`<button data-act="obrate" data-i="${i}" aria-pressed="${(DB.rate==null?1:DB.rate)===i}">${esc(v)}</button>`).join('')}</div>
   <button class="btn" data-act="obtry" style="margin-top:6px">▶ ${esc(T('tryVoice'))}</button>`:''}
@@ -554,8 +560,10 @@ function act(a,el){const d=el?el.dataset:{};switch(a){
  case 'wcopy':navigator.clipboard&&navigator.clipboard.writeText($('#wout').textContent).then(()=>{el.textContent=T('copied');setTimeout(()=>el.textContent=T('copy'),1400)}).catch(()=>{});break;
  case 'wtask':{const ls=$('#wout').textContent.split('\n').filter(l=>/^\s*[-•*]/.test(l)).map(l=>l.replace(/^\s*[-•*]+\s*/,'').trim()).filter(Boolean);ls.forEach(l=>addTask(l,false));el.textContent=ls.length?T('addedN')(ls.length):T('none');setTimeout(()=>el.textContent=T('asTasks'),1600);break}
  case 'csend':csend();break;
+ case 'stopread':stopVideo();if(TTS)TTS.stop();el.hidden=true;break;
+ case 'obtheme':{const nm=$('#obname').value;DB.theme=+d.i;store();applyTheme();renderOb();$('#obname').value=nm;drawFrame();break}
  case 'report':if(S.lesson)report({kind:'lesson',title:S.lesson.title,where:S.ctx&&(S.ctx.key||S.ctx.free)||''});break;
- case 'spk':speakOn=!speakOn;el.classList.toggle('on',speakOn);el.setAttribute('aria-pressed',speakOn);break;
+ case 'spk':speakOn=!speakOn;el.classList.toggle('on',speakOn);el.setAttribute('aria-pressed',speakOn);if(!speakOn&&TTS)TTS.stop();break;
  case 'mic':if(!DICT)return;if(listening){DICT.stop().catch(()=>{});return}base=$('#cq').value?$('#cq').value+' ':'';voice=true;DICT.start().catch(e=>{voice=false;if(e&&e.code==='not_granted')el.hidden=true});break;
  case 'onboard':obLang=LANG;obGrade=DB.grade;renderOb();break;
  case 'oblang':{const nm=$('#obname').value;obLang=d.l;LANG=d.l;DB.lang=d.l;log.length=0;chat.length=0;chrome();go(S.view);renderOb();$('#obname').value=nm;break}
@@ -573,7 +581,7 @@ $('#lang').onchange=e=>setLang(e.target.value);
 chrome();go('home');if(!DB.onboarded)renderOb();setTimeout(flushReports,3000);
 document.fonts&&document.fonts.load('800 40px Rubik').then(()=>drawFrame());
 use('sample').then(s=>{AI=s});
-use('tts').then(t=>{if(!t)return;TTS=t;if($('#ob').innerHTML){const nm=$('#obname')&&$('#obname').value;renderOb();if(nm!=null)$('#obname').value=nm}if(S.view==='lesson'&&S.lesson)renderLesson();const b=$('#spk');if(b)b.hidden=false;t.onLine(({id})=>{if(V.mode==='tts'&&id!=null&&+id!==V.i)setScene(+id)})});
+use('tts').then(t=>{if(!t)return;TTS=t;t.onState&&t.onState(({state})=>{const b=$('#stopf');if(!b)return;b.textContent='■ '+T('stopRead');b.hidden=!(state==='speaking'||state==='paused')});if($('#ob').innerHTML){const nm=$('#obname')&&$('#obname').value;renderOb();if(nm!=null)$('#obname').value=nm}if(S.view==='lesson'&&S.lesson)renderLesson();const b=$('#spk');if(b)b.hidden=false;t.onLine(({id})=>{if(V.mode==='tts'&&id!=null&&+id!==V.i)setScene(+id)})});
 use('dictation').then(d=>{if(!d)return;DICT=d;const b=$('#mic');if(b)b.hidden=false;d.onPartial(({text})=>{const q=$('#cq');if(q)q.value=base+text});d.onFinal(({text})=>{base+=text+' ';const q=$('#cq');if(q)q.value=base});
   d.onState(({state})=>{listening=state==='listening';const m=$('#mic');if(m)m.classList.toggle('on',listening);const q=$('#cq');if(!listening&&voice&&q&&q.value.trim())csend()})});
 }
