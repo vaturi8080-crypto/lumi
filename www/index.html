@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lumi</title>
-<meta name="claude:search" content="Lumi (לומי) is a bilingual AI study and work app in Hebrew, American English and British English. Pick a grade and subject, then a topic and sub-topic, and get a narrated animated video lesson with a full explanation below, a worked example, a quiz and flashcards with spaced revision. It also has daily goals, streaks, a task planner, smart writing tools and a voice chat tutor that can read a photo of homework. Clean mobile-app look with subject tiles and a bottom navigation bar.">
+<meta name="claude:search" content="Lumi (לומי) is a bilingual AI study and work app in Hebrew, English and over 100 other languages. Pick a grade and subject, then a topic and sub-topic, and get a narrated animated video lesson with a full explanation below, a worked example, a quiz and flashcards with spaced revision. It also has daily goals, streaks, a task planner, smart writing tools and a voice chat tutor that can read a photo of homework. Clean mobile-app look with subject tiles and a bottom navigation bar.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -55,7 +55,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 1
   <button class="logo" data-act="go" data-v="home" aria-label="Lumi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg><span id="logoT">Lumi</span></button>
   <nav class="nav" id="nav"></nav>
   <div class="tools-r">
-    <select id="lang" aria-label="Language"><option value="he">עברית</option><option value="us">English (US)</option><option value="gb">English (UK)</option></select>
+    <select id="lang" aria-label="Language"></select>
     <button class="chipx" id="prof" data-act="onboard"></button>
   </div>
 </div></header>
@@ -260,6 +260,30 @@ gb:{...EN,freePh:'Any topic: black holes, how to write a CV…',goalN:'A lesson,
 const LN={he:'Hebrew',us:'American English (US spelling and vocabulary)',gb:'British English (UK spelling and vocabulary, e.g. colour, organise, maths, revise)'};
 const CURR={he:'the Israeli Ministry of Education curriculum',us:'US standards (Common Core, NGSS and typical state curricula)',gb:'the UK National Curriculum, GCSE and A-level specifications'};
 const LC={he:'he',us:'en-US',gb:'en-GB'};
+const LANGS=[['he','עברית','Hebrew','he-IL','Israel'],['us','English (US)','American English (US spelling and vocabulary)','en-US','the United States'],['gb','English (UK)','British English (UK spelling and vocabulary, e.g. colour, organise, maths, revise)','en-GB','the United Kingdom'],
+['ar','العربية','Arabic (Modern Standard)','ar','the Arab world'],['es','Español','Spanish','es-ES','Spain and Latin America'],['mx','Español (México)','Mexican Spanish','es-MX','Mexico'],['fr','Français','French','fr-FR','France'],['de','Deutsch','German','de-DE','Germany'],['it','Italiano','Italian','it-IT','Italy'],['pt','Português (Brasil)','Brazilian Portuguese','pt-BR','Brazil'],['pp','Português (Portugal)','European Portuguese','pt-PT','Portugal'],['ru','Русский','Russian','ru-RU','Russia'],['uk','Українська','Ukrainian','uk-UA','Ukraine'],['pl','Polski','Polish','pl-PL','Poland'],['nl','Nederlands','Dutch','nl-NL','the Netherlands'],['tr','Türkçe','Turkish','tr-TR','Turkey'],['fa','فارسی','Persian (Farsi)','fa-IR','Iran'],['ur','اردو','Urdu','ur-PK','Pakistan'],['hi','हिन्दी','Hindi','hi-IN','India'],['bn','বাংলা','Bengali','bn-BD','Bangladesh and India'],['pa','ਪੰਜਾਬੀ','Punjabi','pa-IN','India'],['gu','ગુજરાતી','Gujarati','gu-IN','India'],['mr','मराठी','Marathi','mr-IN','India'],['ta','தமிழ்','Tamil','ta-IN','India and Sri Lanka'],['te','తెలుగు','Telugu','te-IN','India'],['kn','ಕನ್ನಡ','Kannada','kn-IN','India'],['ml','മലയാളം','Malayalam','ml-IN','India'],['si','සිංහල','Sinhala','si-LK','Sri Lanka'],['ne','नेपाली','Nepali','ne-NP','Nepal'],
+['zh','中文 (简体)','Simplified Chinese','zh-CN','China'],['tw','中文 (繁體)','Traditional Chinese','zh-TW','Taiwan'],['yue','粵語','Cantonese (Traditional characters)','zh-HK','Hong Kong'],['ja','日本語','Japanese','ja-JP','Japan'],['ko','한국어','Korean','ko-KR','South Korea'],['vi','Tiếng Việt','Vietnamese','vi-VN','Vietnam'],['th','ไทย','Thai','th-TH','Thailand'],['id','Bahasa Indonesia','Indonesian','id-ID','Indonesia'],['ms','Bahasa Melayu','Malay','ms-MY','Malaysia'],['fil','Filipino','Filipino (Tagalog)','fil-PH','the Philippines'],['km','ខ្មែរ','Khmer','km-KH','Cambodia'],['lo','ລາວ','Lao','lo-LA','Laos'],['my','မြန်မာ','Burmese','my-MM','Myanmar'],['mn','Монгол','Mongolian','mn-MN','Mongolia'],
+['el','Ελληνικά','Greek','el-GR','Greece'],['ro','Română','Romanian','ro-RO','Romania'],['hu','Magyar','Hungarian','hu-HU','Hungary'],['cs','Čeština','Czech','cs-CZ','Czechia'],['sk','Slovenčina','Slovak','sk-SK','Slovakia'],['bg','Български','Bulgarian','bg-BG','Bulgaria'],['sr','Српски','Serbian','sr-RS','Serbia'],['hr','Hrvatski','Croatian','hr-HR','Croatia'],['bs','Bosanski','Bosnian','bs-BA','Bosnia and Herzegovina'],['sl','Slovenščina','Slovenian','sl-SI','Slovenia'],['mk','Македонски','Macedonian','mk-MK','North Macedonia'],['sq','Shqip','Albanian','sq-AL','Albania'],['sv','Svenska','Swedish','sv-SE','Sweden'],['no','Norsk','Norwegian (Bokmål)','nb-NO','Norway'],['da','Dansk','Danish','da-DK','Denmark'],['fi','Suomi','Finnish','fi-FI','Finland'],['is','Íslenska','Icelandic','is-IS','Iceland'],['et','Eesti','Estonian','et-EE','Estonia'],['lv','Latviešu','Latvian','lv-LV','Latvia'],['lt','Lietuvių','Lithuanian','lt-LT','Lithuania'],['be','Беларуская','Belarusian','be-BY','Belarus'],['ga','Gaeilge','Irish','ga-IE','Ireland'],['cy','Cymraeg','Welsh','cy-GB','Wales'],['eu','Euskara','Basque','eu-ES','the Basque Country'],['ca','Català','Catalan','ca-ES','Catalonia'],['gl','Galego','Galician','gl-ES','Galicia'],['mt','Malti','Maltese','mt-MT','Malta'],['lb','Lëtzebuergesch','Luxembourgish','lb-LU','Luxembourg'],
+['ka','ქართული','Georgian','ka-GE','Georgia'],['hy','Հայերեն','Armenian','hy-AM','Armenia'],['az','Azərbaycan','Azerbaijani','az-AZ','Azerbaijan'],['kk','Қазақ','Kazakh','kk-KZ','Kazakhstan'],['uz','Oʻzbek','Uzbek','uz-UZ','Uzbekistan'],['ky','Кыргызча','Kyrgyz','ky-KG','Kyrgyzstan'],['tg','Тоҷикӣ','Tajik','tg-TJ','Tajikistan'],['tk','Türkmen','Turkmen','tk-TM','Turkmenistan'],['ps','پښتو','Pashto','ps-AF','Afghanistan'],['ku','Kurdî','Kurdish (Kurmanji, Latin script)','ku-TR','Kurdistan'],['ckb','کوردی','Central Kurdish (Sorani)','ckb-IQ','Iraqi Kurdistan'],['yi','ייִדיש','Yiddish','yi','Yiddish-speaking communities'],['am','አማርኛ','Amharic','am-ET','Ethiopia'],['ti','ትግርኛ','Tigrinya','ti-ER','Eritrea'],['om','Afaan Oromoo','Oromo','om-ET','Ethiopia'],['so','Soomaali','Somali','so-SO','Somalia'],['sw','Kiswahili','Swahili','sw-KE','East Africa'],['ha','Hausa','Hausa','ha-NG','Nigeria'],['yo','Yorùbá','Yoruba','yo-NG','Nigeria'],['ig','Igbo','Igbo','ig-NG','Nigeria'],['zu','isiZulu','Zulu','zu-ZA','South Africa'],['xh','isiXhosa','Xhosa','xh-ZA','South Africa'],['af','Afrikaans','Afrikaans','af-ZA','South Africa'],['rw','Kinyarwanda','Kinyarwanda','rw-RW','Rwanda'],['mg','Malagasy','Malagasy','mg-MG','Madagascar'],['ln','Lingála','Lingala','ln-CD','the DR Congo'],['wo','Wolof','Wolof','wo-SN','Senegal'],['sn','chiShona','Shona','sn-ZW','Zimbabwe'],
+['ht','Kreyòl ayisyen','Haitian Creole','ht-HT','Haiti'],['qu','Runasimi','Quechua','qu-PE','Peru'],['gn','Avañeʼẽ','Guarani','gn-PY','Paraguay'],['mi','Te Reo Māori','Māori','mi-NZ','New Zealand'],['sm','Gagana Samoa','Samoan','sm-WS','Samoa'],['haw','ʻŌlelo Hawaiʻi','Hawaiian','haw-US','Hawaii'],['eo','Esperanto','Esperanto','eo','an international audience'],['la','Latina','Latin','la','an international audience']];
+const RTLS=new Set(['he','ar','fa','ur','ps','ckb','yi']);
+for(const[k,,en,bcp,c]of LANGS){if(!LN[k])LN[k]=en;if(!LC[k])LC[k]=bcp;if(!CURR[k])CURR[k]=`the national school curriculum of ${c} (use the usual school-year names and subjects there)`}
+const LNAME=k=>(LANGS.find(x=>x[0]===k)||[,k])[1];
+/* UI translation for languages without a built-in dictionary: translated once by the AI, cached on the device */
+let TRC=(()=>{try{return JSON.parse(localStorage.getItem('lumi-tr'))||{}}catch(e){return{}}})();const TRH={};
+function hydr(o){const f=t=>(...a)=>String(t).replace(/(\s*)\{(\d)\}/g,(m,sp,i)=>a[i]==null||a[i]===''?'':sp+a[i]);const d={};
+  for(const[k,v]of Object.entries(o)){if(k==='_t'){for(const[tk,tv]of Object.entries(v))d[tk]=f(tv)}else if(k[0]!=='_')d[k]=v}
+  const g=o._greet||[],q=o._quiz||[];if(g.length===3)d.greet=(h,n)=>`${h<12?g[0]:h<17?g[1]:g[2]}${n?', '+n:''}!`;
+  if(q.length===4)d.quizRes=(s,n)=>f(q[0])(s,n)+' '+(s===n?q[1]:s>=n/2?q[2]:q[3]);d._subj=o._subj||{};return d}
+function TRD(l){if(D[l])return null;if(TRH[l])return TRH[l];if(TRC[l])return TRH[l]=hydr(TRC[l]);return null}
+let trBusy={};
+async function ensureTr(l){if(D[l]||TRC[l]||trBusy[l]||!AI)return;trBusy[l]=1;if(typeof toast==='function')toast('…'+LNAME(l));
+  const src={_t:{},_greet:['Good morning','Good afternoon','Good evening'],_quiz:['{0} out of {1}.','Perfect!','Great job, a little more review and you are there.','Worth watching the video again and retrying.'],_subj:{}};
+  for(const[k,v]of Object.entries(EN)){if(k==='greet'||k==='quizRes')continue;if(typeof v==='function')src._t[k]=v('{0}','{1}');else src[k]=v}
+  for(const s of SUBJ)if(!s.only)src._subj[s.id]=s.n.us;
+  try{const r=await AI.json(`Translate the values of this JSON (user-interface text of "Lumi", a study app for children and adults) from English into ${LN[l]}. Keep every key and the exact structure, array lengths and order. Keep placeholders like {0} and {1} exactly, keep symbols like ★ ✓ · … and keep the name "Lumi" as is. Use natural, friendly wording a native speaker would see in a good app. Return JSON only.\n\n${JSON.stringify(src)}`);
+    if(r&&typeof r==='object'&&r._t){TRC[l]=r;delete TRH[l];try{localStorage.setItem('lumi-tr',JSON.stringify(TRC))}catch(e){}if(LANG===l||obLang===l){chrome();go(S.view);if($('#ob').innerHTML)renderOb()}}}catch(e){}trBusy[l]=0}
+
 const THEMES=[['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
 function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style;r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[0]}
 const VOICES=['buttery','airy','glassy','rounded'],RATES=[0.85,1,1.2];const vopt=()=>({voice:VOICES[DB.voice||0],rate:RATES[DB.rate==null?1:DB.rate]});
@@ -289,8 +313,8 @@ en:{phys:[['Mechanics',['Motion at constant velocity','Acceleration and free fal
 
 /* ---------- state ---------- */
 const DB=(()=>{try{const v=JSON.parse(localStorage.getItem('lumi-v2'));if(v&&v.lessons)return v}catch(e){}return{lang:'he',name:'',grade:10,onboarded:false,xp:0,days:{},cards:[],tasks:[],lessons:{},order:[],done:{},syl:{},recent:[]}})();
-if(!DB.onboarded){const n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();DB.lang=/^(he|iw)/.test(n)?'he':/^en-(gb|ie|au|nz|za)/.test(n)?'gb':/^en/.test(n)?'us':'he'}
-let LANG=DB.lang||'he';const T=k=>(D[LANG]||EN)[k]??EN[k];
+if(!DB.onboarded){const n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();DB.lang=/^(he|iw)/.test(n)?'he':/^en-(gb|ie|au|nz|za)/.test(n)?'gb':/^en/.test(n)?'us':/^pt-pt/.test(n)?'pp':/^es-(mx|us|419)/.test(n)?'mx':/^zh-(tw|hant)/.test(n)?'tw':/^zh-hk/.test(n)?'yue':/^(nb|nn|no)/.test(n)?'no':/^(tl|fil)/.test(n)?'fil':(LANGS.find(x=>x[0]===n.split('-')[0]&&!['us','gb','pp','mx','tw'].includes(x[0]))||['he'])[0]}
+let LANG=DB.lang||'he';const T=k=>(D[LANG]||TRD(LANG)||EN)[k]??EN[k];
 const S={view:'home',subj:null,lesson:null,ctx:null,plan:null,wout:null};
 function store(){try{localStorage.setItem('lumi-v2',JSON.stringify(DB))}catch(e){while(DB.order.length>10){delete DB.lessons[DB.order.pop()]}try{localStorage.setItem('lumi-v2',JSON.stringify(DB))}catch(_){}}chrome()}
 function gain(n,learn){DB.xp+=n;const t=today();DB.days[t]=(DB.days[t]||0)+(learn?1:0);store()}
@@ -298,9 +322,9 @@ function streak(){let s=0,d=today();if(!(DB.days[d]>0))d=addDays(d,-1);while(DB.
 const dueCards=()=>DB.cards.filter(c=>c.due<=today()&&(!c.lang||c.lang===LANG));
 const myRecent=()=>DB.recent.filter(k=>k.startsWith(LANG+'|')&&DB.lessons[k]);
 const subjs=g=>SUBJ.filter(s=>g>=s.min&&g<=s.max&&(!s.only||s.only===LANG));
-const sname=s=>s.n[LANG]||s.n.us;const gname=g=>T('grades')[g];
+const sname=s=>s.n[LANG]||(TRD(LANG)||{_subj:{}})._subj[s.id]||s.n.us;const gname=g=>T('grades')[g];
 const sylKey=(g,s)=>`${LANG}|${g}|${s}`;const lkey=(g,s,ti,si)=>`${LANG}|${g}|${s}|${ti}|${si}`;
-const isRTL=l=>l==='he';
+const isRTL=l=>RTLS.has(l);
 
 /* ---------- chrome ---------- */
 const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',lib:'<path d="M4 4h5v16H4zM10 4h4v16h-4zM15.5 5l4-1 3 15-4 1z"/>',work:'<path d="M4 7h16v12H4zM9 7V4h6v3M4 12h16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>'};
@@ -534,7 +558,7 @@ function sayTry(){if(!TTS)return;const was=LANG;LANG=obLang;const line=T('sample
 let obLang=LANG,obGrade=DB.grade;
 function renderOb(){const was=LANG;LANG=obLang;$('#ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true"><div class="obc" dir="${isRTL(obLang)?'rtl':'ltr'}"><svg width="72" height="72" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg>
   <h2>${esc(T('obHi'))}</h2><p class="note" style="font-size:15px">${esc(T('obP'))}</p>
-  <label>${esc(T('obLang'))}</label><div class="langs">${[['he','עברית (ישראל)'],['us','English (US)'],['gb','English (UK)']].map(([k,n])=>`<button data-act="oblang" data-l="${k}" aria-pressed="${k===obLang}">${n}</button>`).join('')}</div>
+  <label>${esc(T('obLang'))}</label><div class="langs">${[['he','עברית (ישראל)'],['us','English (US)'],['gb','English (UK)']].map(([k,n])=>`<button data-act="oblang" data-l="${k}" aria-pressed="${k===obLang}">${n}</button>`).join('')}<select class="in" id="oblsel" aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}" ${k===obLang?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
   <label for="obname">${esc(T('obName'))}</label><input class="in" id="obname" placeholder="${esc(T('obNamePh'))}" value="${esc(DB.name)}">
   <label>${esc(T('obGrade'))}</label>${gradeChips(obGrade,'obgrade')}
   <label>${esc(T('themeL'))}</label><div class="swrow">${THEMES.map((t,i)=>`<button class="sw" data-act="obtheme" data-i="${i}" aria-pressed="${(DB.theme||0)===i}" style="--a:${t[0]};--b:${t[1]}"><i></i>${esc(T('themes')[i])}</button>`).join('')}</div>
@@ -566,7 +590,7 @@ function act(a,el){const d=el?el.dataset:{};switch(a){
  case 'spk':speakOn=!speakOn;el.classList.toggle('on',speakOn);el.setAttribute('aria-pressed',speakOn);if(!speakOn&&TTS)TTS.stop();break;
  case 'mic':if(!DICT)return;if(listening){DICT.stop().catch(()=>{});return}base=$('#cq').value?$('#cq').value+' ':'';voice=true;DICT.start().catch(e=>{voice=false;if(e&&e.code==='not_granted')el.hidden=true});break;
  case 'onboard':obLang=LANG;obGrade=DB.grade;renderOb();break;
- case 'oblang':{const nm=$('#obname').value;obLang=d.l;LANG=d.l;DB.lang=d.l;log.length=0;chat.length=0;chrome();go(S.view);renderOb();$('#obname').value=nm;break}
+ case 'oblang':{const nm=$('#obname').value;obLang=d.l;LANG=d.l;DB.lang=d.l;ensureTr(d.l);log.length=0;chat.length=0;chrome();go(S.view);renderOb();$('#obname').value=nm;break}
  case 'obvoice':{const nm=$('#obname').value;DB.voice=+d.i;store();renderOb();$('#obname').value=nm;sayTry();break}
  case 'obrate':{const nm=$('#obname').value;DB.rate=+d.i;store();renderOb();$('#obname').value=nm;sayTry();break}
  case 'obtry':sayTry();break;
@@ -574,13 +598,15 @@ function act(a,el){const d=el?el.dataset:{};switch(a){
  case 'obgrade':{const nm=$('#obname').value;obGrade=+d.g;renderOb();$('#obname').value=nm;break}
  case 'obgo':DB.name=$('#obname').value.trim().slice(0,30);DB.grade=obGrade;DB.onboarded=true;setLang(obLang);$('#ob').innerHTML='';break}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;act(el.dataset.act,el)});
-function setLang(l){LANG=l;DB.lang=l;store();S.note=null;log.length=0;chat.length=0;if(S.view==='lesson')S.view=S.ctx&&S.ctx.subj&&SUBJ.find(x=>x.id===S.ctx.subj&&(!x.only||x.only===l))?'lib':'home';if(S.subj&&!subjs(DB.grade).some(x=>x.id===S.subj))S.subj=null;go(S.view)}
+function setLang(l){LANG=l;DB.lang=l;ensureTr(l);store();S.note=null;log.length=0;chat.length=0;if(S.view==='lesson')S.view=S.ctx&&S.ctx.subj&&SUBJ.find(x=>x.id===S.ctx.subj&&(!x.only||x.only===l))?'lib':'home';if(S.subj&&!subjs(DB.grade).some(x=>x.id===S.subj))S.subj=null;go(S.view)}
+$('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');$('#lang').value=LANG;
 $('#lang').onchange=e=>setLang(e.target.value);
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='oblsel'){const b=document.createElement('button');b.dataset.l=e.target.value;act('oblang',b)}});
 
 /* ---------- boot ---------- */
 chrome();go('home');if(!DB.onboarded)renderOb();setTimeout(flushReports,3000);
 document.fonts&&document.fonts.load('800 40px Rubik').then(()=>drawFrame());
-use('sample').then(s=>{AI=s});
+use('sample').then(s=>{AI=s;if(s)ensureTr(LANG)});
 use('tts').then(t=>{if(!t)return;TTS=t;t.onState&&t.onState(({state})=>{const b=$('#stopf');if(!b)return;b.textContent='■ '+T('stopRead');b.hidden=!(state==='speaking'||state==='paused')});if($('#ob').innerHTML){const nm=$('#obname')&&$('#obname').value;renderOb();if(nm!=null)$('#obname').value=nm}if(S.view==='lesson'&&S.lesson)renderLesson();const b=$('#spk');if(b)b.hidden=false;t.onLine(({id})=>{if(V.mode==='tts'&&id!=null&&+id!==V.i)setScene(+id)})});
 use('dictation').then(d=>{if(!d)return;DICT=d;const b=$('#mic');if(b)b.hidden=false;d.onPartial(({text})=>{const q=$('#cq');if(q)q.value=base+text});d.onFinal(({text})=>{base+=text+' ';const q=$('#cq');if(q)q.value=base});
   d.onState(({state})=>{listening=state==='listening';const m=$('#mic');if(m)m.classList.toggle('on',listening);const q=$('#cq');if(!listening&&voice&&q&&q.value.trim())csend()})});
