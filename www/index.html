@@ -304,6 +304,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 
 <script src="config.js"></script>
 <script src="bridge.js"></script>
+<script src="ads.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -463,7 +464,7 @@ const ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-
 function chrome(){applyTheme();renderSide();document.documentElement.lang=LC[LANG];document.documentElement.dir=isRTL(LANG)?'rtl':'ltr';document.title=T('logo');$('#logoT').textContent=T('logo');$('#lang').value=LANG;
   $('#nav').innerHTML=['home','lib','work','chat'].map(v=>`<button data-act="go" data-v="${v}" ${S.view===v||(v==='lib'&&S.view==='lesson')?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICO[v]}</svg>${esc(T(v))}</button>`).join('');
   $('#prof').textContent=`${DB.name?DB.name+' · ':''}${gname(DB.grade)} · ${DB.xp} ★`}
-function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
+function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();window.LumiAds&&LumiAds.view(v);const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
 
 /* ---------- home ---------- */
 const LOGO='<svg class="mascot" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg>';
@@ -608,7 +609,7 @@ function renderLesson(){const m=$('#main'),c=S.ctx||{},L=S.lesson,s=c.subj&&SUBJ
 function sideTopic(){const c=S.ctx;if(!c||c.free||c.ti==null)return'';const syl=DB.syl[sylKey(c.grade,c.subj)];if(!syl||!syl[c.ti])return'';const t=syl[c.ti];
   const nx=c.si+1<t.subs.length?[c.ti,c.si+1]:c.ti+1<syl.length?[c.ti+1,0]:null;
   return `<div class="card"><h3>${esc(T('inTopic'))}: ${esc(t.t)}</h3><div class="subs" style="padding:0">${t.subs.map((x,si)=>{const k=lkey(c.grade,c.subj,c.ti,si),dn=DB.done[k];return `<button class="sbtn" data-act="sub" data-ti="${c.ti}" data-si="${si}" ${si===c.si?'style="background:var(--soft);font-weight:700"':''}><span class="pi ${dn?'d':''}">${dn?'✓':si+1}</span><span>${esc(x)}</span></button>`}).join('')}</div>${nx?`<button class="btn pri" style="width:100%;margin-top:10px" data-act="sub" data-ti="${nx[0]}" data-si="${nx[1]}">${esc(T('nextL'))} ${isRTL(LANG)?'←':'→'}</button>`:''}</div>`}
-function complete(){const c=S.ctx;if(c&&c.key&&!DB.done[c.key]&&!S.lesson.sample){DB.done[c.key]=1;gain(5,true)}}
+function complete(){const c=S.ctx;if(c&&c.key&&!DB.done[c.key]&&!S.lesson.sample){DB.done[c.key]=1;gain(5,true)};window.LumiAds&&LumiAds.lessonDone()}
 function renderQuiz(i,score){const q=$('#quiz'),L=S.lesson;if(!q)return;q.innerHTML='';q.appendChild(mk('h3',null,T('quiz')));if(!L.quiz.length)return;
   if(i>=L.quiz.length){q.append(mk('b',null,T('quizDone')),mk('p',null,T('quizRes')(score,L.quiz.length)));if(score>=Math.ceil(L.quiz.length/2))complete();if(!L.sample)gain(score,true);const b=mk('button','btn',T('retry'));b.onclick=()=>renderQuiz(0,0);q.appendChild(b);return}
   const Q=L.quiz[i];q.append(mk('div','note',T('qOf')(i+1,L.quiz.length)),mk('p',null,Q.q));q.lastChild.style.cssText='font-weight:700;font-size:18px;margin:4px 0';let done=false;

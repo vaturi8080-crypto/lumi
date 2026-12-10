@@ -1,0 +1,64 @@
+/* Lumi ads (Android only, Google AdMob).
+   Families-policy safe: child-directed, under age of consent, non-personalized, content rating G.
+   Banner on Home and Library only; one interstitial after a finished lesson, at most every 5 minutes.
+   No ads inside lessons, quizzes or the chat. Settings live in config.js (window.LUMI_ADS). */
+(function () {
+  const C = window.LUMI_ADS || {};
+  const A = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+  const off = { view() {}, lessonDone() {} };
+  if (!A || C.enabled === false) { window.LumiAds = off; return; }
+
+  const test = C.test !== false;
+  const opt = id => ({ adId: id, isTesting: test, npa: true });
+  const GAP_MS = (C.interstitialEveryMin || 5) * 60000;
+  let ready = false, bh = 0, bannerOn = false, interReady = false, lastInter = Date.now();
+
+  function navHeight() {
+    const n = document.getElementById('nav');
+    if (!n) return 0;
+    const cs = getComputedStyle(n);
+    return cs.position === 'fixed' ? Math.round(n.getBoundingClientRect().height) : 0;
+  }
+  function pad(px) { document.body.style.paddingBottom = px ? px + 'px' : ''; }
+
+  async function prepInter() {
+    if (!C.interstitial) return;
+    try { await A.prepareInterstitial(opt(C.interstitial)); interReady = true; } catch (e) { interReady = false; }
+  }
+
+  const init = A.initialize({
+    initializeForTesting: test,
+    tagForChildDirectedTreatment: true,
+    tagForUnderAgeOfConsent: true,
+    maxAdContentRating: 'General'
+  }).then(() => {
+    ready = true;
+    try { A.addListener('bannerAdSizeChanged', s => { bh = s && s.height || 0; pad(bannerOn ? bh : 0); }); } catch (e) {}
+    prepInter();
+  }).catch(() => {});
+
+  async function showBanner() {
+    if (!C.banner) return;
+    await init; if (!ready) return;
+    try {
+      if (bannerOn) { await A.resumeBanner(); pad(bh); return; }
+      await A.showBanner({ ...opt(C.banner), adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: navHeight() });
+      bannerOn = true;
+    } catch (e) {}
+  }
+  async function hideBanner() {
+    if (!bannerOn) return;
+    try { await A.hideBanner(); } catch (e) {}
+    pad(0);
+  }
+
+  window.LumiAds = {
+    view(v) { (v === 'home' || v === 'lib') ? showBanner() : hideBanner(); },
+    async lessonDone() {
+      if (!interReady || Date.now() - lastInter < GAP_MS) return;
+      await hideBanner();
+      try { await A.showInterstitial(); lastInter = Date.now(); } catch (e) {}
+      interReady = false; prepInter();
+    }
+  };
+})();
