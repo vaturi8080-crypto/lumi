@@ -1,6 +1,6 @@
 # Render Blueprint for the Lumi AI server (server/).
 # In Render: New → Blueprint → pick this repository. Render reads this file and creates the service.
-# You will be asked for ANTHROPIC_API_KEY once; it is stored in Render, never in the repository.
+# You will be asked for GEMINI_API_KEY once (free key from https://aistudio.google.com/apikey); it is stored in Render, never in the repository.
 services:
   - type: web
     name: lumi-server
@@ -12,9 +12,11 @@ services:
     healthCheckPath: /health
     autoDeploy: true
     envVars:
-      - key: ANTHROPIC_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
+      - key: LUMI_PROVIDER
+        value: gemini
       - key: LUMI_MODEL
-        value: claude-sonnet-5-5
+        value: gemini-2.5-flash
       - key: LUMI_RATE
         value: "40"
