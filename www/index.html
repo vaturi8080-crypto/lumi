@@ -238,6 +238,34 @@ h2,.serif{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;font-we
 .disclaim{text-align:center;margin:8px 0 0}
 @media(max-width:760px){.dock{bottom:calc(78px + env(safe-area-inset-bottom))}.chatwrap{min-height:calc(100vh - 220px)}.hello{margin-top:4px}}
 </style>
+<style>
+/* ---------- Lumi's own look ---------- */
+.mascot{display:inline-block;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--lamp) 45%,transparent))}
+.mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.hello{position:relative;isolation:isolate}
+.hello::before{content:"";position:absolute;inset:-70px -12% auto;height:430px;z-index:-1;pointer-events:none;filter:blur(46px);opacity:.75;
+ background:radial-gradient(38% 48% at 28% 42%,color-mix(in srgb,var(--blue) 55%,transparent),transparent 72%),radial-gradient(34% 44% at 72% 30%,color-mix(in srgb,var(--lamp) 45%,transparent),transparent 72%),radial-gradient(30% 40% at 52% 70%,color-mix(in srgb,var(--blue) 30%,var(--lamp)),transparent 75%);
+ animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-4%,0,0) scale(1)}50%{transform:translate3d(3%,4%,0) scale(1.08)}100%{transform:translate3d(5%,-3%,0) scale(1)}}
+.hello h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 55%,var(--lamp)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.composer{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px)}
+.composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 10px 44px color-mix(in srgb,var(--blue) 28%,transparent)}
+.send,.newc,.btn.pri,.pbtn.play{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 65%,var(--lamp)))}
+.send:hover,.newc:hover,.btn.pri:hover{filter:brightness(1.1)}
+.chip{background:color-mix(in srgb,var(--card) 80%,transparent)}
+.chip:hover{border-color:var(--lamp);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--lamp) 18%,transparent)}
+.tile{position:relative;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
+.tile::after{content:"";position:absolute;top:-60%;width:40%;height:220%;inset-inline-start:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(20deg);transition:inset-inline-start .7s}
+.sub:hover .tile::after{inset-inline-start:130%}
+.sub{transition:transform .2s,box-shadow .2s,border-color .2s}
+.sub:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 50%,var(--line));box-shadow:0 14px 34px color-mix(in srgb,var(--blue) 18%,transparent)}
+.mini .card,.two .card{position:relative;overflow:hidden}
+.mini .card::before,.two .card::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--lamp))}
+.msg.a .av{background:transparent}.msg.a .av svg{width:30px;height:30px}
+.player{box-shadow:0 18px 50px color-mix(in srgb,var(--blue) 22%,transparent)}
+</style>
 <aside id="side" class="sidenav" aria-label="Lumi"></aside>
 <button id="stopf" class="stopf" data-act="stopread" hidden></button>
 <main id="main"></main>
@@ -377,7 +405,7 @@ function chrome(){applyTheme();renderSide();document.documentElement.lang=LC[LAN
 function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
 
 /* ---------- home ---------- */
-const LOGO='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg>';
+const LOGO='<svg class="mascot" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="13" fill="var(--lamp)"/><circle cx="16" cy="11.5" r="5.5" fill="#fff6dc" opacity=".5"/><ellipse class="eye" cx="15.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><ellipse class="eye" cx="24.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><path d="M15.5 20.5q4.5 3.6 9 0" stroke="#1b1205" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><circle cx="27.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><path d="M6 33c5-3.6 9-3.6 14 0 5-3.6 9-3.6 14 0v3.5c-5-3.6-9-3.6-14 0-5-3.6-9-3.6-14 0z" fill="var(--blue)"/></svg>';
 const SVG={send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -416,7 +444,7 @@ function renderHome(){const n=Math.min(3,DB.days[today()]||0),rec=myRecent(),las
   <div class="two"><div class="card"><h3>${esc(T('review'))}</h3><div id="review"></div></div><div class="card"><h3>${esc(T('recent'))}</h3><div class="list">${rec.slice(0,5).map(k=>`<button class="li" data-act="open" data-k="${esc(k)}"><span>${esc(DB.lessons[k].title)}</span><small>${DB.done[k]?'✓':''}</small></button>`).join('')||`<div class="note">${esc(T('noRecent'))}</div>`}</div></div></div>`;
   const hq=$('#hq');autosize(hq);hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();act('hsend')}};reviewing=null;renderReview()}
 
-const tileOnly=s=>s?`<span class="tile" style="background:${s.c}">${esc(s.g)}</span>`:'';
+const tileOnly=s=>s?`<span class="tile" style="background:linear-gradient(140deg,${s.c},color-mix(in srgb,${s.c} 55%,#000))">${esc(s.g)}</span>`:'';
 function subjProgress(s){const syl=DB.syl[sylKey(DB.grade,s.id)];if(!syl)return null;let n=0,d=0;syl.forEach((t,ti)=>t.subs.forEach((x,si)=>{n++;if(DB.done[lkey(DB.grade,s.id,ti,si)])d++}));return{n,d}}
 function tileHTML(s){const p=subjProgress(s);return `<button class="sub" data-act="subj" data-s="${s.id}">${tileOnly(s)}<b>${esc(sname(s))}</b>${p?`<div class="pbar"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div><span class="note">${esc(T('lessonsN')(p.d,p.n))}</span>`:''}</button>`}
 let reviewing=null;
@@ -541,6 +569,7 @@ const E=v=>1-Math.pow(1-Math.max(0,Math.min(1,v)),3);
 function drawFrame(){const cv=$('#lc'),L=S.lesson;if(!cv||!L)return;const c=cv.getContext('2d'),W=1280,H=720,s=L.scenes[V.i]||{h:'',items:[],narration:''},t=(performance.now()-V.t0)/1000,p=PAL[V.i%PAL.length],R=isRTL(L.lang||LANG);
   const MX=x=>R?x:W-x,AS=R?'right':'left',AE=R?'left':'right';c.direction=R?'rtl':'ltr';c.textBaseline='middle';
   const g=c.createLinearGradient(W,0,0,H);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,255,255,.035)';for(let gx=0;gx<W;gx+=64)c.fillRect(gx,0,1,H);for(let gy=0;gy<H;gy+=64)c.fillRect(0,gy,W,1);for(let k=0;k<26;k++){const sx=(k*197)%W,sy=(k*113)%H,tw=.35+.35*Math.sin(t*2+k);c.globalAlpha=tw;c.fillStyle='#fff';c.fillRect(sx,sy,2,2)}c.globalAlpha=1;
   c.fillStyle='rgba(255,255,255,.06)';for(let k=0;k<5;k++){c.beginPath();c.arc(W*(.15+.18*k)+Math.sin(t*.5+k)*20,H*(.2+.15*(k%3))+Math.cos(t*.4+k)*20,60+k*25,0,7);c.fill()}
   c.fillStyle='rgba(255,255,255,.75)';c.font='500 24px Rubik';c.textAlign=AS;c.fillText(L.title.slice(0,60),MX(W-48),44);c.textAlign=AE;c.fillText(`${V.i+1}/${L.scenes.length}`,MX(48),44);
   const a=E(t/.6);c.globalAlpha=a;c.fillStyle='#fff';c.font='800 58px Rubik';c.textAlign='center';c.fillText(s.h,W/2,130+(1-a)*30);c.globalAlpha=1;c.fillStyle=ACC();c.fillRect(W/2-50*a,175,100*a,6);
