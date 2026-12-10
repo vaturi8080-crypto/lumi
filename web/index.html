@@ -392,17 +392,21 @@ const LNAME=k=>(LANGS.find(x=>x[0]===k)||[,k])[1];
 /* UI translation for languages without a built-in dictionary: translated once by the AI, cached on the device */
 let TRC=(()=>{try{return JSON.parse(localStorage.getItem('lumi-tr'))||{}}catch(e){return{}}})();const TRH={};
 function hydr(o){const f=t=>(...a)=>String(t).replace(/(\s*)\{(\d)\}/g,(m,sp,i)=>a[i]==null||a[i]===''?'':sp+a[i]);const d={};
-  for(const[k,v]of Object.entries(o)){if(k==='_t'){for(const[tk,tv]of Object.entries(v))d[tk]=f(tv)}else if(k[0]!=='_')d[k]=v}
+  for(const[k,v]of Object.entries(o)){if(k==='_t'){for(const[tk,tv]of Object.entries(v||{}))if(typeof tv==='string')d[tk]=f(tv)}else if(k[0]!=='_')d[k]=v}
   const g=o._greet||[],q=o._quiz||[];if(g.length===3)d.greet=(h,n)=>`${h<12?g[0]:h<17?g[1]:g[2]}${n?', '+n:''}!`;
   if(q.length===4)d.quizRes=(s,n)=>f(q[0])(s,n)+' '+(s===n?q[1]:s>=n/2?q[2]:q[3]);d._subj=o._subj||{};return d}
 function TRD(l){if(D[l])return null;if(TRH[l])return TRH[l];if(TRC[l])return TRH[l]=hydr(TRC[l]);return null}
 let trBusy={};
-async function ensureTr(l){if(D[l]||TRC[l]||trBusy[l]||!AI)return;trBusy[l]=1;if(typeof toast==='function')toast('…'+LNAME(l));
-  const src={_t:{},_greet:['Good morning','Good afternoon','Good evening'],_quiz:['{0} out of {1}.','Perfect!','Great job, a little more review and you are there.','Worth watching the video again and retrying.'],_subj:{}};
-  for(const[k,v]of Object.entries(EN)){if(k==='greet'||k==='quizRes')continue;if(typeof v==='function')src._t[k]=v('{0}','{1}');else src[k]=v}
+async function ensureTr(l){if(D[l]||(TRC[l]&&TRC[l]._ok)||trBusy[l]||!AI)return;trBusy[l]=1;if(typeof toast==='function')toast('…'+LNAME(l));
+  const src={_t:{},_greet:['Good morning','Good afternoon','Good evening'],_quiz:['{0} out of {1}.','Perfect!','Great job, a little more review and you are there.','Worth watching the video again and retrying.'],_subj:{}},plain={};
+  for(const[k,v]of Object.entries(EN)){if(k==='greet'||k==='quizRes')continue;if(typeof v==='function')src._t[k]=v('{0}','{1}');else plain[k]=v}
   for(const s of SUBJ)if(!s.only)src._subj[s.id]=s.n.us;
-  try{const r=await AI.json(`Translate the values of this JSON (user-interface text of "Lumi", a study app for children and adults) from English into ${LN[l]}. Keep every key and the exact structure, array lengths and order. Keep placeholders like {0} and {1} exactly, keep symbols like ★ ✓ · … and keep the name "Lumi" as is. Use natural, friendly wording a native speaker would see in a good app. Return JSON only.\n\n${JSON.stringify(src)}`);
-    if(r&&typeof r==='object'&&r._t){TRC[l]=r;delete TRH[l];try{localStorage.setItem('lumi-tr',JSON.stringify(TRC))}catch(e){}if(LANG===l||obLang===l){chrome();go(S.view);if($('#ob').innerHTML)renderOb()}}}catch(e){}trBusy[l]=0}
+  const ks=Object.keys(plain),parts=[src];for(let i=0;i<ks.length;i+=35){const o={};ks.slice(i,i+35).forEach(k=>o[k]=plain[k]);parts.push(o)}
+  const out=Object.assign({},TRC[l]||{});let ok=0;
+  const ask=p=>AI.json(`Translate the values of this JSON (user-interface text of "Lumi", a study app for children and adults) from English into ${LN[l]}. Keep every key unchanged and the exact structure, array lengths and order. Keep placeholders like {0} and {1} exactly, keep symbols like ★ ✓ · … and keep the name "Lumi" as is. Use natural, friendly wording a native speaker would see in a good app. Return only the JSON object.\n\n${JSON.stringify(p)}`,{modelTier:'quick'});
+  await Promise.all(parts.map(async p=>{for(let t=0;t<2;t++){try{let r=await ask(p);if(typeof r==='string')r=JSON.parse(r);if(r&&typeof r==='object'){for(const[k,v]of Object.entries(r))if(k in p&&v!=null)out[k]=(k[0]==='_'&&typeof v==='object'&&!Array.isArray(v))?Object.assign({},out[k]||{},v):v;ok++;return}}catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited'))return}}}));
+  if(ok){out._ok=ok===parts.length;TRC[l]=out;delete TRH[l];try{localStorage.setItem('lumi-tr',JSON.stringify(TRC))}catch(e){}if(LANG===l||obLang===l){chrome();go(S.view);if($('#ob').innerHTML)renderOb()}}
+  else if(typeof toast==='function')toast('Translation failed. Try choosing the language again.');trBusy[l]=0}
 
 const THEMES=[['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
 function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style,dark=DB.mode!=='light';r.colorScheme=dark?'dark':'light';r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0c0c0d':t[0]}
