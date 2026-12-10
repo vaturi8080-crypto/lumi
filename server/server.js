@@ -1,0 +1,89 @@
+// Lumi AI server: a small proxy between the Lumi app and the Claude API.
+// The API key stays here, on the server, and is never shipped inside the app.
+// Run:  ANTHROPIC_API_KEY=sk-ant-... node server.js      (Node 18 or newer, no dependencies)
+import http from 'node:http';
+import fs from 'node:fs';
+
+const KEY = process.env.ANTHROPIC_API_KEY;
+const MODEL = process.env.LUMI_MODEL || 'claude-sonnet-5-5';
+const PORT = Number(process.env.PORT || 8787);
+const MAX_PER_10_MIN = Number(process.env.LUMI_RATE || 40);   // requests per device IP per 10 minutes
+const MAX_BODY = 8 * 1024 * 1024;                              // 8 MB (room for one photo)
+if (!KEY) { console.error('Missing ANTHROPIC_API_KEY'); process.exit(1); }
+
+// Safety rules that apply to every request, because children use the app too.
+const SYSTEM = `You are Lumi, an educational assistant inside a study app used by children, teenagers and adults.
+Keep every answer age-appropriate, kind, accurate and focused on learning, schoolwork and everyday productivity.
+Never produce sexual, violent, hateful or otherwise unsafe content, never ask users for personal information such as their address, phone number, school name or photos of themselves, and gently steer off-topic or unsafe requests back to learning.
+If a user seems to be in danger or distress, encourage them to talk to a trusted adult, parent or teacher, or to contact local emergency services.`;
+
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 600000);
+  arr.push(now); hits.set(ip, arr);
+  return arr.length > MAX_PER_10_MIN;
+}
+setInterval(() => { const now = Date.now(); for (const [ip, a] of hits) if (!a.some(t => now - t < 600000)) hits.delete(ip); }, 600000).unref();
+
+function send(res, code, obj) {
+  res.writeHead(code, {
+    'content-type': 'application/json; charset=utf-8',
+    'access-control-allow-origin': '*',
+    'access-control-allow-headers': 'content-type',
+    'access-control-allow-methods': 'POST, GET, OPTIONS'
+  });
+  res.end(JSON.stringify(obj));
+}
+
+function valid(body) {
+  if (!body || !Array.isArray(body.messages) || !body.messages.length || body.messages.length > 40) return false;
+  return body.messages.every(m => (m.role === 'user' || m.role === 'assistant') && (typeof m.content === 'string' || Array.isArray(m.content)));
+}
+
+// In-app reports of offensive AI content (required by Google Play's AI-Generated Content policy).
+// Saved to reports.jsonl next to this file. Review them regularly and use them to improve the content rules.
+function report(req, res) {
+  let size = 0; const chunks = [];
+  req.on('data', c => { size += c.length; if (size > 20000) req.destroy(); else chunks.push(c); });
+  req.on('end', () => {
+    try {
+      const r = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      const row = { at: new Date().toISOString(), kind: String(r.kind || '').slice(0, 20), lang: String(r.lang || '').slice(0, 5), grade: r.grade, title: String(r.title || '').slice(0, 200), where: String(r.where || '').slice(0, 200), text: String(r.text || '').slice(0, 2000) };
+      fs.appendFileSync(new URL('./reports.jsonl', import.meta.url), JSON.stringify(row) + '\n');
+      console.log('REPORT', row.kind, row.title || row.text.slice(0, 80));
+      send(res, 200, { ok: true });
+    } catch { send(res, 400, { error: 'bad_request' }); }
+  });
+}
+
+http.createServer((req, res) => {
+  if (req.method === 'OPTIONS') return send(res, 204, {});
+  if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true });
+  if (req.method === 'POST' && req.url === '/api/report') return report(req, res);
+  if (req.method !== 'POST' || req.url !== '/api/claude') return send(res, 404, { error: 'not_found' });
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+  if (limited(ip)) return send(res, 429, { error: 'rate_limited' });
+
+  let size = 0; const chunks = [];
+  req.on('data', c => { size += c.length; if (size > MAX_BODY) { send(res, 413, { error: 'too_large' }); req.destroy(); } else chunks.push(c); });
+  req.on('end', async () => {
+    if (res.writableEnded) return;
+    let body;
+    try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return send(res, 400, { error: 'bad_json' }); }
+    if (!valid(body)) return send(res, 400, { error: 'bad_request' });
+    const payload = { model: MODEL, max_tokens: 6000, system: SYSTEM, messages: body.messages };
+    if (Array.isArray(body.tools) && body.tools.length) payload.tools = body.tools.slice(0, 8);
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (!r.ok) { console.error('Claude API error', r.status, data && data.error); return send(res, r.status === 429 ? 429 : 502, { error: 'upstream' }); }
+      send(res, 200, { content: data.content, stop_reason: data.stop_reason });
+    } catch (e) {
+      console.error(e); send(res, 502, { error: 'upstream' });
+    }
+  });
+}).listen(PORT, () => console.log(`Lumi server on :${PORT} using ${MODEL}`));
