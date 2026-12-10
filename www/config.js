@@ -6,7 +6,7 @@ window.LUMI_API = 'https://YOUR-LUMI-SERVER.example.com';
    Ads are child-directed, non-personalized and rated G (Google Play Families policy). */
 window.LUMI_ADS = {
   enabled: true,
-  test: true,
+  test: false,
   appId: 'ca-app-pub-2806471067104295~9481891194',
   banner: 'ca-app-pub-2806471067104295/2963363118',
   interstitial: 'ca-app-pub-2806471067104295/1650281446',
