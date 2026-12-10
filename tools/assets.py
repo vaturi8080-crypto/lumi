@@ -30,16 +30,6 @@ for f in glob.glob(f'{res}/drawable*/splash.png'):
     w,h=Image.open(f).size;W,H=w*2,h*2
     im=rad((W,H),(W/2,H*0.42),max(W,H)*0.75,(24,160,144),(4,40,36)).convert('RGBA');mascot(im,W/2,H/2-min(W,H)*0.04,min(W,H)*0.16)
     im.convert('RGB').resize((w,h),Image.LANCZOS).save(f)
-# feature graphic 1024x500
-W,H=2048,1000
-fgx=rad((W,H),(W*0.25,H*0.45),W*0.75,(30,190,170),(5,40,36)).convert('RGBA');fgx.alpha_composite(glow((W,H),(W*0.9,H*0.1),900,(255,140,90),0.18))
-d=ImageDraw.Draw(fgx)
-for (x,y,r) in [(0.07,0.2,24),(0.42,0.18,16),(0.38,0.8,20),(0.08,0.82,12)]:star(d,W*x,H*y,r*2,(255,236,170,235))
-mascot(fgx,W*0.22,H*0.44,250)
-B='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';R='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-d=ImageDraw.Draw(fgx)
-d.text((W*0.45,H*0.24),'Lumi',font=ImageFont.truetype(B,220),fill=(255,255,255))
-d.text((W*0.455,H*0.57),'A video lesson for every topic',font=ImageFont.truetype(R,62),fill=(220,245,240))
-d.text((W*0.455,H*0.68),'Hebrew · US English · UK English',font=ImageFont.truetype(R,62),fill=(255,190,120))
-fgx.convert('RGB').resize((1024,500),Image.LANCZOS).save(f'{A}/store/feature-graphic-1024x500.png')
+# feature graphic: see tools/feature.py
+import subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'feature.py'),os.path.join(A,'store','feature-graphic-1024x500.png')],check=True)
 print('assets ok')
