@@ -64,6 +64,7 @@ Same as en-US, with these changes: "Grade 1 to Grade 12" → "Year 2 to Year 13"
 ---
 
 ## Graphics in this folder
-- `play-icon-512.png`: app icon (512×512)
+- `play-icon-512.png`: app icon (512×512), with `icon-1024.png` and `icon-master-2048.png` in higher resolution
+- `tools/make_icon.py` + `tools/assets.py`: regenerate the icon, Android launcher icons, splash and feature graphic
 - `feature-graphic-1024x500.png`: feature graphic
-- `screens/`: phone screenshots, 1080×1920 (Hebrew `he-*`, English `us-*`)
+- `screens/`: phone screenshots, 1080×1920 (Hebrew `he-*`, English `us-*`), 6 per language
