@@ -768,5 +768,51 @@ use('dictation').then(d=>{if(!d)return;DICT=d;const b=$('#mic');if(b)b.hidden=fa
   d.onState(({state})=>{listening=state==='listening';const m=$('#mic');if(m)m.classList.toggle('on',listening);const q=$('#cq');if(!listening&&voice&&q&&q.value.trim())csend()})});
 }
 </script>
+<style id="fluid">
+/* Fluid layer: instant press feedback, spring easing, translucent chrome, size-specific type, reduced-motion/transparency/contrast */
+:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 15.1%,.856 18.7%,.938 22.4%,.981 26.4%,1.001 31.2%,1.006 37.6%,1);--glass:color-mix(in srgb,var(--bg) 62%,transparent);--edge:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+h2{letter-spacing:-.02em;line-height:1.08}.ask h2{letter-spacing:-.028em;line-height:1.04}h3{letter-spacing:-.01em}
+.stat b{letter-spacing:-.02em;font-variant-numeric:tabular-nums}.note{letter-spacing:.005em}
+button,.sub,.sw,.btn,.in,.dots button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,.sub{transition:transform .35s var(--spring),background-color .2s,box-shadow .35s var(--spring)}
+button:active:not(:disabled),.sub:active{transform:scale(.97);transition:transform 90ms ease-out}
+.sub:hover{transform:translateY(-2px);box-shadow:0 10px 28px -14px rgba(0,0,0,.35)}
+.sub:active{transform:scale(.97)}
+.bar{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom-color:transparent;transition:border-color .2s,box-shadow .25s}
+.bar.edge{border-bottom-color:transparent;box-shadow:0 8px 18px -14px rgba(0,0,0,.35)}
+.nav button[aria-current=page]{transition:background-color .25s var(--spring),color .2s}
+@media(max-width:760px){
+ .bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .nav{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-top:1px solid var(--edge);box-shadow:0 -10px 24px -18px rgba(0,0,0,.3)}
+ .nav button[aria-current=page]{background:transparent}.nav button[aria-current=page] svg{transform:scale(1.08);transition:transform .35s var(--spring)}}
+#main.enter{animation:vin .42s var(--spring) both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.ob{background:rgba(10,14,24,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:dim .3s ease-out both}
+.obc{animation:mat .5s var(--spring) both;transform-origin:50% 30%;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+@keyframes dim{from{background:rgba(10,14,24,0);backdrop-filter:blur(0)}}
+@keyframes mat{from{opacity:0;transform:scale(.94);filter:blur(6px)}}
+.stopf{backdrop-filter:blur(16px);animation:rise .45s var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+[role=status]{animation:rise .45s var(--spring) both}
+@media (prefers-reduced-motion:reduce){button:active:not(:disabled),.sub:active,.sub:hover{transform:none}#main.enter{animation:fade .2s ease both}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-transparency:reduce){.bar,.nav,.ob{backdrop-filter:none;-webkit-backdrop-filter:none}.bar,.nav{background:var(--bg)}.ob{background:rgba(10,14,24,.75)}}
+@media (prefers-contrast:more){.bar,.nav{background:var(--bg);backdrop-filter:none;border-color:var(--ink)}.card,.sub{border-color:var(--ink)}}
+</style>
+<style id="crafted-final">
+/* Keeps the fluid layer's motion, press feedback and accessibility, but swaps translucent blur and soft glow for solid, flat surfaces (the "not AI" look) */
+.bar,.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.bar{border-bottom:1px solid var(--line)}.bar.edge{box-shadow:0 1px 0 var(--line)}
+@media(max-width:760px){.nav{background:var(--card);border-top:1px solid var(--line);box-shadow:none}}
+.sub:hover{box-shadow:0 4px 0 var(--ink)}
+.ob{background:rgba(10,10,10,.6);backdrop-filter:none;-webkit-backdrop-filter:none}
+.obc{box-shadow:0 4px 0 var(--line)}
+@keyframes mat{from{opacity:0;transform:scale(.96)}}
+@keyframes dim{from{background:rgba(10,10,10,0)}}
+.stopf{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style>
+<script>{const b=document.querySelector('.bar'),m=document.getElementById('main');
+ const e=()=>b&&b.classList.toggle('edge',scrollY>4);addEventListener('scroll',e,{passive:true});e();
+ let last=null;new MutationObserver(()=>{const v=document.querySelector('#nav [aria-current]');const k=v&&v.dataset.v;if(k!==last){last=k;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}}).observe(document.getElementById('nav'),{subtree:true,childList:true,attributes:true});}
+</script>
 </body>
 </html>
