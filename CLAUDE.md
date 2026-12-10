@@ -17,8 +17,8 @@
 ## אסור
 - מפתחות API, קבצי .jks או סיסמאות בריפו
 - לשנות את applicationId (app.lumi.learn)
-- להעלות versionCode בלי לתאם (עכשיו: 3)
+- להעלות versionCode בלי לתאם (עכשיו: 4)
 
 ## מצב נוכחי
-- גרסה 1.2 (Lumily AI) נבנתה ונחתמה (versionCode 3), פרסומות אמיתיות
-- חסר: לפרוס את server/ ולעדכן את www/config.js
+- גרסה 1.3 (Lumily AI) נבנתה ונחתמה (versionCode 4), מחוברת לשרת
+- שרת: https://lumily-ai.onrender.com (Render, Gemini, מפתח GEMINI_API_KEY ב-Render)

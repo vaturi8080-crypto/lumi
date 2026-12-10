@@ -1,6 +1,6 @@
 /* כתובת שרת ה-AI של לומי (התיקייה server). החליפו לכתובת השרת שלכם אחרי שהעליתם אותו.
    Address of your Lumi AI server (the server folder). Replace after you deploy it. */
-window.LUMI_API = 'https://YOUR-LUMI-SERVER.example.com';
+window.LUMI_API = 'https://lumily-ai.onrender.com';
 
 /* Google AdMob (Android app only). test:true shows Google's sample ads; set test:false for the Play Store release.
    Ads are child-directed, non-personalized and rated G (Google Play Families policy). */
