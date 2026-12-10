@@ -17,3 +17,4 @@
 | 2026-12-10 | חבר (עם Claude) | מעבר חד־פעמי למראה המחברת גם למי שבחר בעבר מצב כהה או ערכת צבעים אחרת (השם, הנקודות וההתקדמות נשמרים, ואפשר לבחור שוב כהה בהגדרות) | web/index.html, www/index.html |
 | 2026-12-10 | Refael (Claude) | גרסה 1.1 (versionCode 2): פרסומות אמיתיות (test:false), AAB חתום | www/config.js, android/app/build.gradle, CLAUDE.md |
 | 2026-12-10 | Refael (Claude) | מראה פחות "AI": מקצועות כעטיפות מחברת עם מדבקת שם, צבעים עמומים של ציוד בית ספר, פינות של כרטיסיה, בלי זוהר | web/index.html, www/index.html |
+| 2026-12-10 | Refael (Claude) | שם האפליקציה בטלפון ובחנות: Lumi_LI. נוצרה ב-Play Console (חשבון Vaturi) עם משה כ-Admin; מדיניות פרטיות ב-GitHub Pages | android/app/src/main/res/values/strings.xml, capacitor.config.json |
