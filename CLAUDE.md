@@ -17,8 +17,8 @@
 ## אסור
 - מפתחות API, קבצי .jks או סיסמאות בריפו
 - לשנות את applicationId (app.lumi.learn)
-- להעלות versionCode בלי לתאם (עכשיו: 1)
+- להעלות versionCode בלי לתאם (עכשיו: 2)
 
 ## מצב נוכחי
-- גרסה 1.0 נבנתה ונחתמה (versionCode 1)
+- גרסה 1.1 נבנתה ונחתמה (versionCode 2), פרסומות אמיתיות (test:false)
 - חסר: לפרוס את server/ ולעדכן את www/config.js
