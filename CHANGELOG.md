@@ -16,3 +16,4 @@
 | 2026-12-10 | Refael (Claude) | פרסומות AdMob (אנדרואיד בלבד): באנר בבית ובספרייה, פרסומת מלאה אחרי שיעור (פעם ב-5 דק׳ לכל היותר), מותאם למדיניות Families (ילדים, לא מותאם אישית, דירוג G). כרגע test:true. עודכנה מדיניות הפרטיות | www/ads.js, www/config.js, www/index.html, www/privacy.html, android/app/src/main/AndroidManifest.xml, package.json |
 | 2026-12-10 | חבר (עם Claude) | מעבר חד־פעמי למראה המחברת גם למי שבחר בעבר מצב כהה או ערכת צבעים אחרת (השם, הנקודות וההתקדמות נשמרים, ואפשר לבחור שוב כהה בהגדרות) | web/index.html, www/index.html |
 | 2026-12-10 | Refael (Claude) | גרסה 1.1 (versionCode 2): פרסומות אמיתיות (test:false), AAB חתום | www/config.js, android/app/build.gradle, CLAUDE.md |
+| 2026-12-10 | Refael (Claude) | מראה פחות "AI": מקצועות כעטיפות מחברת עם מדבקת שם, צבעים עמומים של ציוד בית ספר, פינות של כרטיסיה, בלי זוהר | web/index.html, www/index.html |
