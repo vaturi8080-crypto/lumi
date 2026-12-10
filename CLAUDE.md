@@ -17,8 +17,8 @@
 ## אסור
 - מפתחות API, קבצי .jks או סיסמאות בריפו
 - לשנות את applicationId (app.lumi.learn)
-- להעלות versionCode בלי לתאם (עכשיו: 2)
+- להעלות versionCode בלי לתאם (עכשיו: 3)
 
 ## מצב נוכחי
-- גרסה 1.1 נבנתה ונחתמה (versionCode 2), פרסומות אמיתיות (test:false)
+- גרסה 1.2 (Lumily AI) נבנתה ונחתמה (versionCode 3), פרסומות אמיתיות
 - חסר: לפרוס את server/ ולעדכן את www/config.js
