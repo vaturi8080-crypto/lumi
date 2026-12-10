@@ -442,6 +442,7 @@ en:{phys:[['Mechanics',['Motion at constant velocity','Acceleration and free fal
 /* ---------- state ---------- */
 const DB=(()=>{try{const v=JSON.parse(localStorage.getItem('lumi-v2'));if(v&&v.lessons)return v}catch(e){}return{lang:'he',name:'',grade:10,onboarded:false,xp:0,days:{},cards:[],tasks:[],lessons:{},order:[],done:{},syl:{},recent:[]}})();
 if(!DB.onboarded){const n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();DB.lang=/^(he|iw)/.test(n)?'he':/^en-(gb|ie|au|nz|za)/.test(n)?'gb':/^en/.test(n)?'us':/^pt-pt/.test(n)?'pp':/^es-(mx|us|419)/.test(n)?'mx':/^zh-(tw|hant)/.test(n)?'tw':/^zh-hk/.test(n)?'yue':/^(nb|nn|no)/.test(n)?'no':/^(tl|fil)/.test(n)?'fil':(LANGS.find(x=>x[0]===n.split('-')[0]&&!['us','gb','pp','mx','tw'].includes(x[0]))||['he'])[0]}
+if(DB.look!==2){DB.look=2;delete DB.mode;DB.theme=0}   /* one-time switch to the notebook look; dark mode can still be chosen in settings */
 let LANG=DB.lang||'he';const T=k=>(D[LANG]||TRD(LANG)||EN)[k]??EN[k];
 const S={view:'home',subj:null,lesson:null,ctx:null,plan:null,wout:null};
 function store(){try{localStorage.setItem('lumi-v2',JSON.stringify(DB))}catch(e){while(DB.order.length>10){delete DB.lessons[DB.order.pop()]}try{localStorage.setItem('lumi-v2',JSON.stringify(DB))}catch(_){}}chrome()}
