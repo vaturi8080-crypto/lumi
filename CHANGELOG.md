@@ -19,3 +19,4 @@
 | 2026-12-10 | Refael (Claude) | מראה פחות "AI": מקצועות כעטיפות מחברת עם מדבקת שם, צבעים עמומים של ציוד בית ספר, פינות של כרטיסיה, בלי זוהר | web/index.html, www/index.html |
 | 2026-12-10 | Refael (Claude) | שם האפליקציה בטלפון ובחנות: Lumi_LI. נוצרה ב-Play Console (חשבון Vaturi) עם משה כ-Admin; מדיניות פרטיות ב-GitHub Pages | android/app/src/main/res/values/strings.xml, capacitor.config.json |
 | 2026-12-10 | Refael (Claude) | שם האפליקציה: Lumily AI (בטלפון ובחנות). ב-Play Console: כל הצהרות App content מולאו, קהל יעד 13+ | android/app/src/main/res/values/strings.xml, capacitor.config.json |
+| 2026-12-10 | Refael (Claude) | לוגו חדש (שמש וספר) בכל מקום: אייקון, מסך פתיחה, באפליקציה ובחנות; השם Lumily AI בממשק; גרסה 1.2 (versionCode 3) | android/app/src/main/res/**, www/, web/index.html, store/, android/app/build.gradle |
