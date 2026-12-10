@@ -1,0 +1,20 @@
+# Render Blueprint for the Lumi AI server (server/).
+# In Render: New → Blueprint → pick this repository. Render reads this file and creates the service.
+# You will be asked for ANTHROPIC_API_KEY once; it is stored in Render, never in the repository.
+services:
+  - type: web
+    name: lumi-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LUMI_MODEL
+        value: claude-sonnet-5-5
+      - key: LUMI_RATE
+        value: "40"
