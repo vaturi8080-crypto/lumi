@@ -24,3 +24,4 @@
 | 2026-12-10 | Refael (Claude) | שרת Gemini: ניסיון אוטומטי בשמות מודל חלופיים ולוג שגיאה מפורט | server/server.js |
 | 2026-12-10 | Refael (Claude) | Gemini: מודל ברירת מחדל gemini-3.5-flash (2.5 הוצא משימוש) | server/server.js, render.yaml |
 | 2026-12-10 | Refael (Claude) | האפליקציה מחוברת לשרת https://lumily-ai.onrender.com (Gemini). גרסה 1.3, versionCode 4 | www/config.js, android/app/build.gradle, CLAUDE.md |
+| 2026-12-10 | Refael (Claude) | באנר פרסומת קטן בתחתית כל המסכים (לא רק בית/ספרייה); מדיניות פרטיות עודכנה. נכלל ב-1.3 | www/ads.js, www/privacy.html |

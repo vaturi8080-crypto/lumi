@@ -1,7 +1,7 @@
 /* Lumi ads (Android only, Google AdMob).
    Families-policy safe: child-directed, under age of consent, non-personalized, content rating G.
-   Banner on Home and Library only; one interstitial after a finished lesson, at most every 5 minutes.
-   No ads inside lessons, quizzes or the chat. Settings live in config.js (window.LUMI_ADS). */
+   Banner at the bottom of every screen; one interstitial after a finished lesson, at most every 5 minutes.
+   Lessons, quizzes and chat show only the bottom banner. Settings live in config.js (window.LUMI_ADS). */
 (function () {
   const C = window.LUMI_ADS || {};
   const A = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
@@ -53,7 +53,7 @@
   }
 
   window.LumiAds = {
-    view(v) { (v === 'home' || v === 'lib') ? showBanner() : hideBanner(); },
+    view(v) { showBanner(); },
     async lessonDone() {
       if (!interReady || Date.now() - lastInter < GAP_MS) return;
       await hideBanner();
