@@ -330,7 +330,7 @@ grades:['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','G
 libT:'Library',libP:'Choose a grade and subject, then a topic and sub-topic. Every one has its own video and full explanation.',
 back:'Back',loadingSyl:'Lumi is building the curriculum for this grade…',needAI:'An internet connection is needed to load the curriculum for this subject.',lessonsN:(d,n)=>`${d}/${n} lessons`,
 making:['Writing the script','Animating the video','Writing the explanation','Preparing quiz and cards'],makingT:'Lumi is preparing your lesson',
-rate:'Too many requests. Try again in a minute.',noAI:'Lumi cannot reach its AI server right now. Check your internet connection. Here is a sample lesson for now.',fail:"I couldn't build that lesson. Please try again.",tryAgain:'Try again',
+rate:'Too many requests. Try again in a minute.',noAI:'Lumi cannot reach its server right now. Check your internet connection. Here is a sample lesson for now.',fail:"I couldn't build that lesson. Please try again.",tryAgain:'Try again',
 sample:'Sample lesson',expl:'Full explanation',example:'Worked example',showSol:'Show solution',
 quiz:'Quiz',cards:'Flashcards',inTopic:'In this topic',nextL:'Next lesson',completed:'Completed',
 qOf:(i,n)=>`Question ${i} of ${n}`,right:'Correct! ',wrong:'Not quite. ',nextQ:'Next question',toRes:'See result',quizDone:'Quiz complete!',
@@ -360,7 +360,7 @@ grades:['כיתה א','כיתה ב','כיתה ג','כיתה ד','כיתה ה','�
 libT:'הספרייה',libP:'בחרו כיתה ומקצוע, ואחר כך נושא ותת־נושא. לכל אחד יש סרטון משלו והסבר מלא.',
 back:'חזרה',loadingSyl:'לומי בונה את תוכנית הלימודים לכיתה…',needAI:'צריך חיבור לאינטרנט כדי לטעון את תוכנית הלימודים של המקצוע הזה.',lessonsN:(d,n)=>`${d}/${n} שיעורים`,
 making:['כותב תסריט','מנפיש את הסרטון','מנסח הסבר מלא','מכין בוחן וכרטיסיות'],makingT:'לומי מכין את השיעור',
-rate:'יותר מדי בקשות. נסו שוב בעוד דקה.',noAI:'אין כרגע חיבור לשרת ה־AI של לומי. בדקו את החיבור לאינטרנט. בינתיים, הנה שיעור לדוגמה.',fail:'לא הצלחתי להכין את השיעור. נסו שוב.',tryAgain:'נסו שוב',
+rate:'יותר מדי בקשות. נסו שוב בעוד דקה.',noAI:'אין כרגע חיבור לשרת. בדקו את החיבור לאינטרנט. בינתיים, הנה שיעור לדוגמה.',fail:'לא הצלחתי להכין את השיעור. נסו שוב.',tryAgain:'נסו שוב',
 sample:'שיעור לדוגמה',expl:'הסבר מלא',example:'דוגמה פתורה',showSol:'הצג פתרון',
 quiz:'בוחן',cards:'כרטיסיות',inTopic:'בנושא הזה',nextL:'לשיעור הבא',completed:'הושלם',
 qOf:(i,n)=>`שאלה ${i} מתוך ${n}`,right:'נכון! ',wrong:'לא בדיוק. ',nextQ:'לשאלה הבאה',toRes:'לתוצאה',quizDone:'סיימתם את הבוחן!',
@@ -382,6 +382,10 @@ gb:{...EN,freePh:'Any topic: black holes, how to write a CV…',goalN:'A lesson,
  quizRes:(s,n)=>`${s} out of ${n}. `+(s===n?'Brilliant!':s>=n/2?'Well done, a bit more revision and you are there.':'Worth watching the video again and having another go.'),
  saveCards:'Save cards for revision',saved:'Saved for revision',planPh:'Anything special today? e.g. exam at 14:00',tools:['Summarise','Explain simply','Turn into email','Extract tasks','Improve wording','Exam questions']}
 };
+/* school wording: words of a teacher and a classroom, not of a chatbot */
+Object.assign(D.he,{chat:'שאלה למורה',newChat:'שאלה חדשה',askBtn:'יש לי שאלה',todayQ:'מה לומדים היום?',chatPh:'כתבו שאלה על החומר…',aiNote:'התשובות יכולות לפעמים לטעות. כדאי לבדוק עובדות חשובות גם בספר הלימוד.',talk:'הקלטת שאלה',makingT:'מכין את השיעור',hello:n=>`שלום${n?' '+n:''}! כאן שואלים כל שאלה על החומר, מצלמים תרגיל מהמחברת ומקבלים הסבר צעד אחר צעד.`,helpQ:'מה לומדים היום?'});
+Object.assign(EN,{chat:'Ask a tutor',newChat:'New question',askBtn:'I have a question',todayQ:'What are we studying today?',chatPh:'Type a question about the material…',aiNote:'Answers can sometimes be wrong. Double-check important facts in your textbook.',talk:'Record a question',makingT:'Preparing your lesson',hello:n=>`Hi${n?' '+n:''}! Ask any question about the material, or snap a photo of an exercise and get a step-by-step explanation.`,helpQ:'What are we studying today?'});Object.assign(D.gb,{chat:'Ask a tutor',newChat:'New question',askBtn:'I have a question',todayQ:'What are we studying today?',chatPh:'Type a question about the material…',aiNote:'Answers can sometimes be wrong. Double-check important facts in your textbook.',talk:'Record a question',makingT:'Preparing your lesson',hello:n=>`Hi${n?' '+n:''}! Ask any question about the material, or snap a photo of an exercise and get a step-by-step explanation.`,helpQ:'What are we studying today?'});
+Object.assign(D.he,{themes:['מחברת','מנטה','שקיעה','ענבים','אוקיינוס']});Object.assign(EN,{themes:['Notebook','Mint','Sunset','Grape','Ocean']});D.gb.themes=EN.themes;
 const LN={he:'Hebrew',us:'American English (US spelling and vocabulary)',gb:'British English (UK spelling and vocabulary, e.g. colour, organise, maths, revise)'};
 const CURR={he:'the Israeli Ministry of Education curriculum',us:'US standards (Common Core, NGSS and typical state curricula)',gb:'the UK National Curriculum, GCSE and A-level specifications'};
 const LC={he:'he',us:'en-US',gb:'en-GB'};
@@ -413,8 +417,8 @@ async function ensureTr(l){if(D[l]||(TRC[l]&&TRC[l]._ok)||trBusy[l]||!AI)return;
   if(ok){out._ok=ok===parts.length;TRC[l]=out;delete TRH[l];try{localStorage.setItem('lumi-tr',JSON.stringify(TRC))}catch(e){}if(LANG===l||obLang===l){chrome();go(S.view);if($('#ob').innerHTML)renderOb()}}
   else if(typeof toast==='function')toast('Translation failed. Try choosing the language again.');trBusy[l]=0}
 
-const THEMES=[['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
-function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style,dark=DB.mode!=='light';r.colorScheme=dark?'dark':'light';r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0c0c0d':t[0]}
+const THEMES=[['#1f4fbf','#d94a3d'],['#0f8a7e','#ff7a59'],['#e0522c','#ffb020'],['#6d4aff','#1fbf8f'],['#2f6bff','#ffb020']];const ACC=()=>THEMES[DB.theme||0][1];
+function applyTheme(){const t=THEMES[DB.theme||0],r=document.documentElement.style,dark=DB.mode==='dark';r.colorScheme=dark?'dark':'light';document.documentElement.classList.toggle('paper',!dark);r.setProperty('--blue',t[0]);r.setProperty('--lamp',t[1]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0c0c0d':t[0]}
 const VOICES=['buttery','airy','glassy','rounded'],RATES=[0.85,1,1.2];const vopt=()=>({voice:VOICES[DB.voice||0],rate:RATES[DB.rate==null?1:DB.rate]});
 const SUBJ=[
 {id:'math',g:'π',c:'#2f6bff',min:0,max:12,n:{he:'מתמטיקה',us:'Math',gb:'Maths'}},
@@ -463,7 +467,7 @@ function chrome(){applyTheme();renderSide();document.documentElement.lang=LC[LAN
 function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();window.LumiAds&&LumiAds.view(v);const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
 
 /* ---------- home ---------- */
-const LOGO='<svg class="mascot" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="13" fill="var(--lamp)"/><ellipse class="eye" cx="15.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><ellipse class="eye" cx="24.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><path d="M15.5 20.5q4.5 3.6 9 0" stroke="#1b1205" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><circle cx="27.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><path d="M6 33c5-3.6 9-3.6 14 0 5-3.6 9-3.6 14 0v3.5c-5-3.6-9-3.6-14 0-5-3.6-9-3.6-14 0z" fill="var(--blue)"/></svg>';
+const LOGO='<svg class="mascot" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="10" fill="var(--lamp)"/><circle cx="17" cy="14" r="5" fill="#fff3d6"/><path d="M6 27c4-3 7-3 11 0 4-3 7-3 11 0v3c-4-3-7-3-11 0-4-3-7-3-11 0z" fill="var(--blue)"/></svg>';
 const SVG={send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -482,26 +486,23 @@ function mdText(t){let out='',list=null;const close=()=>{if(list){out+=`</${list
   close();return out}
 function renderSide(){const el=$('#side');if(!el)return;const rec=myRecent().slice(0,14);
   el.innerHTML=`<button class="logo" data-act="go" data-v="home">${LOGO.replace('<svg','<svg width="30" height="30"')}<span>${esc(T('logo'))}</span></button>
-  <button class="newc" data-act="newchat">${SVG.plus}${esc(T('newChat'))}</button>
+  
   ${['home','lib','work','chat'].map(v=>`<button class="sn" data-act="go" data-v="${v}" ${S.view===v||(v==='lib'&&S.view==='lesson')?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICO[v]}</svg>${esc(T(v))}</button>`).join('')}
   <div class="snh">${esc(T('recent'))}</div><div class="snl">${rec.map(k=>`<button class="sn" data-act="open" data-k="${esc(k)}" title="${esc(DB.lessons[k].title)}"><span>${esc(DB.lessons[k].title)}</span></button>`).join('')||`<div class="note">${esc(T('noRecent'))}</div>`}</div>
   <div class="snf"><select data-langsel aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}" ${k===LANG?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="chipx" data-act="onboard">${esc(`${DB.name?DB.name+' · ':''}${gname(DB.grade)}`)}</button></div>`}
 function autosize(ta){const f=()=>{ta.style.height='auto';ta.style.height=Math.min(220,ta.scrollHeight)+'px'};ta.addEventListener('input',f);f()}
 function renderHome(){const n=Math.min(3,DB.days[today()]||0),rec=myRecent(),last=rec[0]&&DB.lessons[rec[0]],h=new Date().getHours();
-  const tiles=subjs(DB.grade).slice(0,6).map(tileHTML).join('');
-  $('#main').innerHTML=`<section class="hello"><div class="mark">${LOGO}</div><h1 class="serif">${esc(T('greet')(h,DB.name).replace(/!$/,''))}</h1><p class="serif hsub">${esc(T('helpQ'))}</p>
-   <div class="composer"><textarea id="hq" rows="2" placeholder="${esc(T('chatPh'))}" aria-label="${esc(T('chatPh'))}"></textarea>
-   <div class="crow"><button class="tool" data-act="go" data-v="lib">${SVG.book}${esc(T('lib'))}</button><span class="sp"></span><button class="send" data-act="hsend" aria-label="${esc(T('send'))}">${SVG.send}</button></div></div>
-   <div class="chips">${T('chips').map(c=>`<button class="chip" data-act="chip" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div></section>
+  const tiles=subjs(DB.grade).map(tileHTML).join('');
+  $('#main').innerHTML=`<section class="dash"><div><h1 class="serif dh">${esc(T('greet')(h,DB.name).replace(/!$/,''))}</h1><p class="note" style="font-size:16px;margin:10px 0 0">${esc(T('todayQ'))} · ${esc(gname(DB.grade))}</p></div>
+   <button class="btn" data-act="go" data-v="chat">${esc(T('askBtn'))}</button></section>
+  ${last?`<button class="contc cbig" data-act="open" data-k="${esc(rec[0])}">${last.subj?tileOnly(SUBJ.find(s=>s.id===last.subj)):''}<div><div class="note">${esc(T('cont'))}</div><b>${esc(last.title)}</b></div><span class="btn pri">${esc(T('play'))}</span></button>`:''}
   <div class="mini">
    <div class="card"><svg class="r" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--soft)" stroke-width="22"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--lamp)" stroke-width="22" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="${502.6*(1-n/3)}" transform="rotate(-90 100 100)"/><text x="100" y="118" text-anchor="middle" font-size="54" font-weight="800" fill="currentColor">${n}/3</text></svg><div><b>${esc(T('goal'))}</b><div class="note">${esc(T('goalN'))}</div></div></div>
    <div class="card"><div><b class="big">${streak()}</b><div class="note">${esc(T('streak'))}</div></div><div><b class="big">${DB.xp}</b><div class="note">${esc(T('xp'))}</div></div><div><b class="big">${dueCards().length}</b><div class="note">${esc(T('due'))}</div></div></div>
-   ${last?`<button class="card contc" style="margin:0" data-act="open" data-k="${esc(rec[0])}">${last.subj?tileOnly(SUBJ.find(s=>s.id===last.subj)):''}<div><div class="note">${esc(T('cont'))}</div><b>${esc(last.title)}</b></div></button>`:''}
   </div>
   <div class="sech"><h3>${esc(T('yourSubj')(gname(DB.grade)))}</h3><button class="link" data-act="go" data-v="lib">${esc(T('all'))}</button></div><div class="tiles">${tiles}</div>
   <div class="two"><div class="card"><h3>${esc(T('review'))}</h3><div id="review"></div></div><div class="card"><h3>${esc(T('recent'))}</h3><div class="list">${rec.slice(0,5).map(k=>`<button class="li" data-act="open" data-k="${esc(k)}"><span>${esc(DB.lessons[k].title)}</span><small>${DB.done[k]?'✓':''}</small></button>`).join('')||`<div class="note">${esc(T('noRecent'))}</div>`}</div></div></div>`;
-  const hq=$('#hq');autosize(hq);hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();act('hsend')}};reviewing=null;renderReview()}
-
+  reviewing=null;renderReview()}
 const tileOnly=s=>s?`<span class="tile" style="background:${s.c}">${esc(s.g)}</span>`:'';
 function subjProgress(s){const syl=DB.syl[sylKey(DB.grade,s.id)];if(!syl)return null;let n=0,d=0;syl.forEach((t,ti)=>t.subs.forEach((x,si)=>{n++;if(DB.done[lkey(DB.grade,s.id,ti,si)])d++}));return{n,d}}
 function tileHTML(s){const p=subjProgress(s);return `<button class="sub" data-act="subj" data-s="${s.id}">${tileOnly(s)}<b>${esc(sname(s))}</b>${p?`<div class="pbar"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div><span class="note">${esc(T('lessonsN')(p.d,p.n))}</span>`:''}</button>`}
@@ -729,7 +730,7 @@ function renderOb(){const was=LANG;LANG=obLang;$('#ob').innerHTML=`<div class="o
   <label>${esc(T('obLang'))}</label><div class="langs">${[['he','עברית (ישראל)'],['us','English (US)'],['gb','English (UK)']].map(([k,n])=>`<button data-act="oblang" data-l="${k}" aria-pressed="${k===obLang}">${n}</button>`).join('')}<select class="in" id="oblsel" aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}" ${k===obLang?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
   <label for="obname">${esc(T('obName'))}</label><input class="in" id="obname" placeholder="${esc(T('obNamePh'))}" value="${esc(DB.name)}">
   <label>${esc(T('obGrade'))}</label>${gradeChips(obGrade,'obgrade')}
-  <label>${esc(T('modeL'))}</label><div class="grades" style="justify-content:center">${T('modes').map((v,i)=>`<button data-act="obmode" data-i="${i}" aria-pressed="${(DB.mode==='light'?1:0)===i}">${esc(v)}</button>`).join('')}</div>
+  <label>${esc(T('modeL'))}</label><div class="grades" style="justify-content:center">${T('modes').map((v,i)=>`<button data-act="obmode" data-i="${i}" aria-pressed="${(DB.mode==='dark'?0:1)===i}">${esc(v)}</button>`).join('')}</div>
   <label>${esc(T('themeL'))}</label><div class="swrow">${THEMES.map((t,i)=>`<button class="sw" data-act="obtheme" data-i="${i}" aria-pressed="${(DB.theme||0)===i}" style="--a:${t[0]};--b:${t[1]}"><i></i>${esc(T('themes')[i])}</button>`).join('')}</div>
   ${TTS?`<label>${esc(T('voiceL'))}</label><div class="langs" style="grid-template-columns:1fr 1fr;margin:0">${T('voices').map((v,i)=>`<button data-act="obvoice" data-i="${i}" aria-pressed="${(DB.voice||0)===i}">${esc(v)}</button>`).join('')}</div>
   <label>${esc(T('speedL'))}</label><div class="grades" style="justify-content:center">${T('speeds').map((v,i)=>`<button data-act="obrate" data-i="${i}" aria-pressed="${(DB.rate==null?1:DB.rate)===i}">${esc(v)}</button>`).join('')}</div>
@@ -827,6 +828,19 @@ button:active:not(:disabled),.sub:active{transform:scale(.97);transition:transfo
 @keyframes mat{from{opacity:0;transform:scale(.96)}}
 @keyframes dim{from{background:rgba(10,10,10,0)}}
 .stopf{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style>
+<style id="school">
+/* school look: notebook paper, blue ink, a teacher's red pen; a study dashboard instead of a chat screen */
+.paper body{background-color:#f6f2e7;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(31,79,191,.075) 31px 32px)}
+@media(min-width:761px){.paper main{border-inline-start:2px solid rgba(217,74,61,.28)}}
+.paper{--card:#fffdf7;--soft:#ece6d6;--line:#dcd3bf;--ink:#1d2433;--mute:#5d6577}
+.dash{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 20px}
+.dh{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:0}
+.dh::after{content:"";display:block;width:min(200px,60%);height:14px;margin-top:6px;background:var(--lamp);
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'><path d='M3 10 C 30 3, 52 14, 80 8 S 130 2, 158 9 S 200 12, 217 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'><path d='M3 10 C 30 3, 52 14, 80 8 S 130 2, 158 9 S 200 12, 217 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+.cbig{padding:18px 20px;margin:0 0 16px}.cbig .btn{margin-inline-start:auto;pointer-events:none}
+.cbig b{font-size:19px}
 </style>
 <script>{const b=document.querySelector('.bar'),m=document.getElementById('main');
  const e=()=>b&&b.classList.toggle('edge',scrollY>4);addEventListener('scroll',e,{passive:true});e();
