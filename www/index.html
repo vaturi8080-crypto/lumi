@@ -266,6 +266,35 @@ h2,.serif{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;font-we
 .msg.a .av{background:transparent}.msg.a .av svg{width:30px;height:30px}
 .player{box-shadow:0 18px 50px color-mix(in srgb,var(--blue) 22%,transparent)}
 </style>
+<style>
+/* ---------- crafted look: flat colours, paper grain, hand-drawn accents, no glow ---------- */
+:root{--bg:light-dark(#f4f0e6,#141414);--card:light-dark(#fffdf8,#1b1b1b);--soft:light-dark(#ebe5d8,#232323);--line:light-dark(#ddd5c4,#2e2e2e)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hello::before,.ask::after{display:none}
+.hello h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+.hello h1::after{content:"";display:block;width:min(220px,50%);height:16px;margin:8px auto 0;background:var(--lamp);
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'><path d='M3 10 C 30 3, 52 14, 80 8 S 130 2, 158 9 S 200 12, 217 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'><path d='M3 10 C 30 3, 52 14, 80 8 S 130 2, 158 9 S 200 12, 217 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+.mascot{filter:none}
+.composer{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card);box-shadow:0 2px 0 var(--line)}
+.composer:focus-within{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.send,.newc,.btn.pri,.pbtn.play{background:var(--blue);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);filter:none}
+.send:hover,.newc:hover,.btn.pri:hover{filter:none;transform:translateY(-1px)}
+.send:active,.newc:active,.btn.pri:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
+.btn.lamp{box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.chip{background:var(--card);box-shadow:0 2px 0 var(--line)}
+.chip:hover{border-color:var(--ink);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.tile{text-shadow:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.tile::before,.tile::after{display:none}
+.sub{box-shadow:0 2px 0 var(--line)}
+.sub:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.mini .card::before,.two .card::before{display:none}
+.card{box-shadow:0 2px 0 var(--line)}
+.player{box-shadow:none}
+.msg.u .txt{background:var(--soft)}
+.making .lamp{animation:none;box-shadow:none}
+</style>
 <aside id="side" class="sidenav" aria-label="Lumi"></aside>
 <button id="stopf" class="stopf" data-act="stopread" hidden></button>
 <main id="main"></main>
@@ -429,7 +458,7 @@ function chrome(){applyTheme();renderSide();document.documentElement.lang=LC[LAN
 function go(v){if(v!=='lesson')stopVideo();S.view=v;chrome();const f={home:renderHome,lib:renderLib,lesson:renderLesson,work:renderWork,chat:renderChat}[v];f();window.scrollTo(0,0)}
 
 /* ---------- home ---------- */
-const LOGO='<svg class="mascot" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="13" fill="var(--lamp)"/><circle cx="16" cy="11.5" r="5.5" fill="#fff6dc" opacity=".5"/><ellipse class="eye" cx="15.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><ellipse class="eye" cx="24.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><path d="M15.5 20.5q4.5 3.6 9 0" stroke="#1b1205" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><circle cx="27.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><path d="M6 33c5-3.6 9-3.6 14 0 5-3.6 9-3.6 14 0v3.5c-5-3.6-9-3.6-14 0-5-3.6-9-3.6-14 0z" fill="var(--blue)"/></svg>';
+const LOGO='<svg class="mascot" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="13" fill="var(--lamp)"/><ellipse class="eye" cx="15.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><ellipse class="eye" cx="24.5" cy="15" rx="1.9" ry="2.6" fill="#1b1205"/><path d="M15.5 20.5q4.5 3.6 9 0" stroke="#1b1205" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><circle cx="27.5" cy="19.5" r="1.6" fill="#ff8a7a" opacity=".55"/><path d="M6 33c5-3.6 9-3.6 14 0 5-3.6 9-3.6 14 0v3.5c-5-3.6-9-3.6-14 0-5-3.6-9-3.6-14 0z" fill="var(--blue)"/></svg>';
 const SVG={send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -468,7 +497,7 @@ function renderHome(){const n=Math.min(3,DB.days[today()]||0),rec=myRecent(),las
   <div class="two"><div class="card"><h3>${esc(T('review'))}</h3><div id="review"></div></div><div class="card"><h3>${esc(T('recent'))}</h3><div class="list">${rec.slice(0,5).map(k=>`<button class="li" data-act="open" data-k="${esc(k)}"><span>${esc(DB.lessons[k].title)}</span><small>${DB.done[k]?'✓':''}</small></button>`).join('')||`<div class="note">${esc(T('noRecent'))}</div>`}</div></div></div>`;
   const hq=$('#hq');autosize(hq);hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();act('hsend')}};reviewing=null;renderReview()}
 
-const tileOnly=s=>s?`<span class="tile" style="background:linear-gradient(140deg,${s.c},color-mix(in srgb,${s.c} 55%,#000))">${esc(s.g)}</span>`:'';
+const tileOnly=s=>s?`<span class="tile" style="background:${s.c}">${esc(s.g)}</span>`:'';
 function subjProgress(s){const syl=DB.syl[sylKey(DB.grade,s.id)];if(!syl)return null;let n=0,d=0;syl.forEach((t,ti)=>t.subs.forEach((x,si)=>{n++;if(DB.done[lkey(DB.grade,s.id,ti,si)])d++}));return{n,d}}
 function tileHTML(s){const p=subjProgress(s);return `<button class="sub" data-act="subj" data-s="${s.id}">${tileOnly(s)}<b>${esc(sname(s))}</b>${p?`<div class="pbar"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div><span class="note">${esc(T('lessonsN')(p.d,p.n))}</span>`:''}</button>`}
 let reviewing=null;
@@ -592,8 +621,7 @@ function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);els
 const E=v=>1-Math.pow(1-Math.max(0,Math.min(1,v)),3);
 function drawFrame(){const cv=$('#lc'),L=S.lesson;if(!cv||!L)return;const c=cv.getContext('2d'),W=1280,H=720,s=L.scenes[V.i]||{h:'',items:[],narration:''},t=(performance.now()-V.t0)/1000,p=PAL[V.i%PAL.length],R=isRTL(L.lang||LANG);
   const MX=x=>R?x:W-x,AS=R?'right':'left',AE=R?'left':'right';c.direction=R?'rtl':'ltr';c.textBaseline='middle';
-  const g=c.createLinearGradient(W,0,0,H);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(255,255,255,.035)';for(let gx=0;gx<W;gx+=64)c.fillRect(gx,0,1,H);for(let gy=0;gy<H;gy+=64)c.fillRect(0,gy,W,1);for(let k=0;k<26;k++){const sx=(k*197)%W,sy=(k*113)%H,tw=.35+.35*Math.sin(t*2+k);c.globalAlpha=tw;c.fillStyle='#fff';c.fillRect(sx,sy,2,2)}c.globalAlpha=1;
+  c.fillStyle=p[1];c.fillRect(0,0,W,H);
   c.fillStyle='rgba(255,255,255,.06)';for(let k=0;k<5;k++){c.beginPath();c.arc(W*(.15+.18*k)+Math.sin(t*.5+k)*20,H*(.2+.15*(k%3))+Math.cos(t*.4+k)*20,60+k*25,0,7);c.fill()}
   c.fillStyle='rgba(255,255,255,.75)';c.font='500 24px Rubik';c.textAlign=AS;c.fillText(L.title.slice(0,60),MX(W-48),44);c.textAlign=AE;c.fillText(`${V.i+1}/${L.scenes.length}`,MX(48),44);
   const a=E(t/.6);c.globalAlpha=a;c.fillStyle='#fff';c.font='800 58px Rubik';c.textAlign='center';c.fillText(s.h,W/2,130+(1-a)*30);c.globalAlpha=1;c.fillStyle=ACC();c.fillRect(W/2-50*a,175,100*a,6);
