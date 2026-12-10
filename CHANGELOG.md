@@ -21,3 +21,4 @@
 | 2026-12-10 | Refael (Claude) | שם האפליקציה: Lumily AI (בטלפון ובחנות). ב-Play Console: כל הצהרות App content מולאו, קהל יעד 13+ | android/app/src/main/res/values/strings.xml, capacitor.config.json |
 | 2026-12-10 | Refael (Claude) | לוגו חדש (שמש וספר) בכל מקום: אייקון, מסך פתיחה, באפליקציה ובחנות; השם Lumily AI בממשק; גרסה 1.2 (versionCode 3) | android/app/src/main/res/**, www/, web/index.html, store/, android/app/build.gradle |
 | 2026-12-10 | Refael (Claude) | השרת תומך ב-Gemini (מפתח חינמי מ-AI Studio): LUMI_PROVIDER=gemini, GEMINI_API_KEY. render.yaml עבר ל-Gemini | server/server.js, render.yaml |
+| 2026-12-10 | Refael (Claude) | שרת Gemini: ניסיון אוטומטי בשמות מודל חלופיים ולוג שגיאה מפורט | server/server.js |

@@ -54,12 +54,19 @@ function fromGemini(data) {
 }
 async function askModel(messages, tools) {
   if (PROVIDER === 'gemini') {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(toGemini(messages, tools))
-    });
-    const data = await r.json();
-    if (!r.ok) return { ok: false, status: r.status, error: data && data.error };
-    return { ok: true, body: fromGemini(data) };
+    // Try the configured model first, then newer/older aliases, in case a model name was retired.
+    const models = [...new Set([MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'])];
+    let last;
+    for (const m of models) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(toGemini(messages, tools))
+      });
+      const data = await r.json();
+      if (r.ok) return { ok: true, body: fromGemini(data) };
+      last = { ok: false, status: r.status, error: data && data.error, model: m };
+      if (r.status !== 404) break;
+    }
+    return last;
   }
   const payload = { model: MODEL, max_tokens: 6000, system: SYSTEM, messages };
   if (Array.isArray(tools) && tools.length) payload.tools = tools.slice(0, 8);
@@ -127,7 +134,7 @@ http.createServer((req, res) => {
     if (!valid(body)) return send(res, 400, { error: 'bad_request' });
     try {
       const r = await askModel(body.messages, body.tools);
-      if (!r.ok) { console.error('Model API error', PROVIDER, r.status, r.error); return send(res, r.status === 429 ? 429 : 502, { error: 'upstream' }); }
+      if (!r.ok) { console.error('Model API error', PROVIDER, r.model || MODEL, r.status, JSON.stringify(r.error)); return send(res, r.status === 429 ? 429 : 502, { error: 'upstream' }); }
       send(res, 200, r.body);
     } catch (e) {
       console.error(e); send(res, 502, { error: 'upstream' });
