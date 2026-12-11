@@ -27,3 +27,4 @@
 | 2026-12-10 | Refael (Claude) | באנר פרסומת קטן בתחתית כל המסכים (לא רק בית/ספרייה); מדיניות פרטיות עודכנה. נכלל ב-1.3 | www/ads.js, www/privacy.html |
 | 2026-12-10 | Refael (Claude) | אייקון האפליקציה בטלפון כולל עכשיו את הכיתוב Lumily AI. נכלל ב-1.3 | android/app/src/main/res/mipmap-* |
 | 2026-12-10 | Refael (Claude) | גרסה 1.4 (versionCode 5): אייקון עם השם + באנר בכל המסכים | android/app/build.gradle, CLAUDE.md |
+| 2026-12-11 | Refael (Claude) | תיקון שם בטלפון בעברית (values-iw היה Lumi) → Lumily AI. גרסה 1.5, versionCode 6 | android/app/src/main/res/values-iw/strings.xml, android/app/build.gradle, CLAUDE.md |
