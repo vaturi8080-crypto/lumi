@@ -26,4 +26,6 @@
 | 2026-12-10 | Refael (Claude) | האפליקציה מחוברת לשרת https://lumily-ai.onrender.com (Gemini). גרסה 1.3, versionCode 4 | www/config.js, android/app/build.gradle, CLAUDE.md |
 | 2026-12-10 | Refael (Claude) | באנר פרסומת קטן בתחתית כל המסכים (לא רק בית/ספרייה); מדיניות פרטיות עודכנה. נכלל ב-1.3 | www/ads.js, www/privacy.html |
 | 2026-12-10 | Refael (Claude) | אייקון האפליקציה בטלפון כולל עכשיו את הכיתוב Lumily AI. נכלל ב-1.3 | android/app/src/main/res/mipmap-* |
+| 2026-12-10 | Refael (Claude) | גרסה 1.4 (versionCode 5): אייקון עם השם + באנר בכל המסכים | android/app/build.gradle, CLAUDE.md |
+| 2026-12-11 | Refael (Claude) | תיקון שם בטלפון בעברית (values-iw היה Lumi) → Lumily AI. גרסה 1.5, versionCode 6 | android/app/src/main/res/values-iw/strings.xml, android/app/build.gradle, CLAUDE.md |
 | 2026-12-11 | Refael (Claude) | פריסה לטלפון: בלי זום, בלי גלילה הצידה (כותרת), התוכן לא נכנס מתחת לפסי המערכת (SystemBars native), מסך הרשמה לא מוסתר ע"י הניווט/באנר, "ברוכים הבאים ל-Lumily AI". נכלל ב-1.5 | www/index.html, web/index.html, www/ads.js, capacitor.config.json |
