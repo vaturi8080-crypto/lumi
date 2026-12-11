@@ -1,0 +1,11 @@
+# Keeps the free Render server awake so the first AI answer is not delayed ~50 seconds.
+name: keep-awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s -m 60 https://lumily-ai.onrender.com/health || true
