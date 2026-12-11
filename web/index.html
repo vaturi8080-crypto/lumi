@@ -338,7 +338,7 @@ tools:['Summarize','Explain simply','Turn into email','Extract tasks','Improve w
 outPh:'The result will appear here.',working:'Working on it…',copy:'Copy',copied:'Copied',asTasks:'Add as tasks',addedN:n=>`Added ${n}`,none:'No tasks found',toolsNoAI:'The writing tools work when Lumi is opened on claude.ai.',
 chatPh:'Ask Lumi anything…',send:'Send',attach:'Attach image',talk:'Talk to Lumi',speak:'Read answers aloud',attached:n=>`Image attached: ${n}`,imgQ:'What is in this image?',chatNoAI:'Chat works when the app is opened on claude.ai.',openL:'Open the lesson',
 hello:n=>`Hi${n?' '+n:''}, I'm Lumi! Ask me anything, attach a photo of an exercise, or ask me to explain a topic. You can also talk to me out loud.`,
-obHi:'Welcome to Lumi',obP:'Your personal tutor for every subject and grade, with a video for every topic.',obLang:'Which language do you want to learn in?',obName:"What's your name?",obNamePh:'Your name (optional)',obGrade:'Which grade are you in?',obGo:"Let's start"};
+obHi:'Welcome to Lumily AI',obP:'Your personal tutor for every subject and grade, with a video for every topic.',obLang:'Which language do you want to learn in?',obName:"What's your name?",obNamePh:'Your name (optional)',obGrade:'Which grade are you in?',obGo:"Let's start"};
 const D={
 he:{modeL:'מצב תצוגה',modes:['כהה','בהיר'],newChat:'שיחה חדשה',helpQ:'איך אפשר לעזור לך ללמוד היום?',aiNote:'Lumi יכול לטעות. כדאי לבדוק עובדות חשובות.',readAloud:'הקרא',chips:['הכן לי שיעור על חוקי ניוטון','הסבר לי בפשטות מה זו פוטוסינתזה','בחן אותי על שברים','עזור לי לתכנן שבוע של למידה למבחן'],themeL:'צבעים',themes:['מנטה','שקיעה','ענבים','אוקיינוס'],stopRead:'עצור הקראה',voiceL:'קול הקריין',voices:['חם','קליל','צלול','עמוק'],speedL:'מהירות',speeds:['איטי','רגיל','מהיר'],tryVoice:'השמע דוגמה',sampleLine:'שלום! ככה אני אקריא לכם את השיעורים.',prepTopic:'הכן את כל הנושא מראש',prepping:(d,n)=>`מכין מראש ${d}/${n}…`,readyAll:'כל הנושא מוכן ✓',ready:'מוכן',home:'בית',lib:'ספרייה',work:'עבודה',chat:'Lumi',logo:'Lumily AI',
 greet:(h,n)=>`${h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}${n?', '+n:''}!`,heroQ:'מה נלמד היום?',
@@ -368,7 +368,7 @@ tools:['סכם','הסבר בפשטות','הפוך למייל','חלץ משימו
 outPh:'התוצאה תופיע כאן.',working:'עובד על זה…',copy:'העתק',copied:'הועתק',asTasks:'הוסף כמשימות',addedN:n=>`נוספו ${n}`,none:'לא נמצאו משימות',toolsNoAI:'כלי הכתיבה עובדים כשפותחים את לומי ב־claude.ai.',
 chatPh:'שאלו את לומי כל דבר…',send:'שלח',attach:'צרף תמונה',talk:'דברו עם לומי',speak:'הקראת תשובות',attached:n=>`תמונה מצורפת: ${n}`,imgQ:'מה רואים בתמונה?',chatNoAI:'השיחה עם לומי עובדת כשפותחים את האפליקציה ב־claude.ai.',openL:'פתח את השיעור',
 hello:n=>`היי${n?' '+n:''}, אני לומי! שאלו אותי כל דבר, צרפו תמונה של תרגיל, או בקשו שאסביר נושא. אפשר גם לדבר איתי בקול.`,
-obHi:'ברוכים הבאים ל־Lumi',obP:'המורה הפרטי שלך לכל מקצוע ולכל כיתה, עם סרטון לכל נושא.',obLang:'באיזו שפה ללמוד?',obName:'איך קוראים לך?',obNamePh:'השם שלך (לא חובה)',obGrade:'באיזו כיתה את/ה?',obGo:'בואו נתחיל'},
+obHi:'ברוכים הבאים ל־Lumily AI',obP:'המורה הפרטי שלך לכל מקצוע ולכל כיתה, עם סרטון לכל נושא.',obLang:'באיזו שפה ללמוד?',obName:'איך קוראים לך?',obNamePh:'השם שלך (לא חובה)',obGrade:'באיזו כיתה את/ה?',obGo:'בואו נתחיל'},
 us:EN,
 gb:{...EN,freePh:'Any topic: black holes, how to write a CV…',goalN:'A lesson, quiz or revision session all count',due:'To revise today',review:'Smart revision',
  dueMsg:n=>`${n} cards are waiting for revision. Cards you know come back in more days; ones you miss come back tomorrow.`,noDue:'Nothing to revise today. Well done!',noCards:'Save flashcards from lessons and they will come back for revision right on time.',
@@ -828,6 +828,14 @@ button:active:not(:disabled),.sub:active{transform:scale(.97);transition:transfo
  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'><path d='M3 10 C 30 3, 52 14, 80 8 S 130 2, 158 9 S 200 12, 217 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
 .cbig{padding:18px 20px;margin:0 0 16px}.cbig .btn{margin-inline-start:auto;pointer-events:none}
 .cbig b{font-size:19px}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+.ob{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--adh,0px))!important;z-index:60}
+.obc{margin:0 auto auto!important}
+body.obopen .nav{visibility:hidden}
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:600px){.bar{gap:8px;flex-wrap:nowrap}.tools-r{flex:1 1 auto!important;min-width:0;justify-content:flex-end}.chipx{min-width:0!important;flex:0 1 auto!important;max-width:34vw!important;overflow:hidden;text-overflow:ellipsis}#lang{max-width:30vw;min-width:0}#logoT{font-size:18px;white-space:nowrap}}
+@media(max-width:380px){#logoT{display:none}}
+@media(max-width:760px){main,#main{padding-bottom:calc(84px + var(--adh,0px))}}
 </style>
 <script>{const b=document.querySelector('.bar'),m=document.getElementById('main');
  const e=()=>b&&b.classList.toggle('edge',scrollY>4);addEventListener('scroll',e,{passive:true});e();
@@ -845,5 +853,6 @@ button:active:not(:disabled),.sub:active{transform:scale(.97);transition:transfo
 .making .lamp{animation:none!important;box-shadow:none!important;background:#f1b43c}
 .pbar{border-radius:2px}.pbar i{border-radius:2px}
 </style>
+<script>{const o=document.getElementById('ob');if(o){const f=()=>{const on=!!o.innerHTML.trim();document.body.classList.toggle('obopen',on);if(window.LumiAds&&LumiAds.ob)LumiAds.ob(on)};new MutationObserver(f).observe(o,{childList:true});f()}}</script>
 </body>
 </html>

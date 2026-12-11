@@ -2,6 +2,12 @@
   "appId": "app.lumi.learn",
   "appName": "Lumily AI",
   "webDir": "www",
-  "android": { "allowMixedContent": false },
-  "plugins": {}
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native"
+    }
+  }
 }
