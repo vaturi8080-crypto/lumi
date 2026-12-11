@@ -7,7 +7,7 @@ import fs from 'node:fs';
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const PROVIDER = process.env.LUMI_PROVIDER || (GEMINI_KEY && !process.env.ANTHROPIC_API_KEY ? 'gemini' : 'claude');
 const KEY = PROVIDER === 'gemini' ? GEMINI_KEY : process.env.ANTHROPIC_API_KEY;
-const MODEL = process.env.LUMI_MODEL || (PROVIDER === 'gemini' ? 'gemini-3.5-flash' : 'claude-sonnet-5-5');
+const MODEL = process.env.LUMI_MODEL || (PROVIDER === 'gemini' ? 'gemini-3.5-flash-lite' : 'claude-sonnet-5-5');
 const PORT = Number(process.env.PORT || 8787);
 const MAX_PER_10_MIN = Number(process.env.LUMI_RATE || 40);   // requests per device IP per 10 minutes
 const MAX_BODY = 8 * 1024 * 1024;                              // 8 MB (room for one photo)
@@ -55,7 +55,7 @@ function fromGemini(data) {
 async function askModel(messages, tools) {
   if (PROVIDER === 'gemini') {
     // Try the configured model first, then newer/older aliases, in case a model name was retired.
-    const models = [...new Set([MODEL, 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'])];
+    const models = [...new Set([MODEL, 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'])];
     let last;
     for (const m of models) {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
@@ -64,7 +64,8 @@ async function askModel(messages, tools) {
       const data = await r.json();
       if (r.ok) return { ok: true, body: fromGemini(data) };
       last = { ok: false, status: r.status, error: data && data.error, model: m };
-      if (r.status !== 404) break;
+      lastError = { at: new Date().toISOString(), model: m, status: r.status, message: data && data.error && data.error.message };
+      if (![404, 429, 500, 503].includes(r.status)) break;
     }
     return last;
   }
@@ -78,6 +79,7 @@ async function askModel(messages, tools) {
   return { ok: true, body: { content: data.content, stop_reason: data.stop_reason } };
 }
 
+let lastError = null;
 const hits = new Map();
 function limited(ip) {
   const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 600000);
@@ -119,7 +121,7 @@ function report(req, res) {
 
 http.createServer((req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, {});
-  if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true });
+  if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true, provider: PROVIDER, model: MODEL, lastError });
   if (req.method === 'POST' && req.url === '/api/report') return report(req, res);
   if (req.method !== 'POST' || req.url !== '/api/claude') return send(res, 404, { error: 'not_found' });
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
