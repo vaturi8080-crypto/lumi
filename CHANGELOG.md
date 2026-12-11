@@ -30,3 +30,4 @@
 | 2026-12-11 | Refael (Claude) | תיקון שם בטלפון בעברית (values-iw היה Lumi) → Lumily AI. גרסה 1.5, versionCode 6 | android/app/src/main/res/values-iw/strings.xml, android/app/build.gradle, CLAUDE.md |
 | 2026-12-11 | Refael (Claude) | פריסה לטלפון: בלי זום, בלי גלילה הצידה (כותרת), התוכן לא נכנס מתחת לפסי המערכת (SystemBars native), מסך הרשמה לא מוסתר ע"י הניווט/באנר, "ברוכים הבאים ל-Lumily AI". נכלל ב-1.5 | www/index.html, web/index.html, www/ads.js, capacitor.config.json |
 | 2026-12-11 | Refael (Claude) | AI מהיר יותר: מודל gemini-3.5-flash-lite, מעבר אוטומטי למודל אחר בעומס (429/503), /health מציג שגיאה אחרונה | server/server.js |
+| 2026-12-11 | Refael (Claude) | GitHub Action שמעיר את השרת ב-Render כל 10 דקות | .github/workflows/keep-awake.yml |
