@@ -5,7 +5,7 @@
 (function () {
   const C = window.LUMI_ADS || {};
   const A = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
-  const off = { view() {}, lessonDone() {} };
+  const off = { view() {}, lessonDone() {}, ob() {} };
   if (!A || C.enabled === false) { window.LumiAds = off; return; }
 
   const test = C.test !== false;
@@ -19,7 +19,8 @@
     const cs = getComputedStyle(n);
     return cs.position === 'fixed' ? Math.round(n.getBoundingClientRect().height) : 0;
   }
-  function pad(px) { document.body.style.paddingBottom = px ? px + 'px' : ''; }
+  function pad(px) { document.body.style.paddingBottom = px ? px + 'px' : ''; document.documentElement.style.setProperty('--adh', (px || 0) + 'px'); }
+  let obOpen = false, curView = 'home';
 
   async function prepInter() {
     if (!C.interstitial) return;
@@ -53,7 +54,8 @@
   }
 
   window.LumiAds = {
-    view(v) { showBanner(); },
+    view(v) { curView = v; obOpen ? hideBanner() : showBanner(); },
+    ob(on) { obOpen = on; on ? hideBanner() : showBanner(); },
     async lessonDone() {
       if (!interReady || Date.now() - lastInter < GAP_MS) return;
       await hideBanner();
