@@ -32,3 +32,4 @@
 | 2026-12-11 | Refael (Claude) | AI מהיר יותר: מודל gemini-3.5-flash-lite, מעבר אוטומטי למודל אחר בעומס (429/503), /health מציג שגיאה אחרונה | server/server.js |
 | 2026-12-11 | Refael (Claude) | GitHub Action שמעיר את השרת ב-Render כל 10 דקות | .github/workflows/keep-awake.yml |
 | 2026-12-12 | Refael (Claude) | חלון "נא לעדכן גרסה" כשיש גרסה חדשה בחנות (לעדכן versionCode ב-latest.json אחרי אישור בחנות) | www/update.js, www/index.html, latest.json |
+| 2026-12-12 | Refael (Claude) | טוקנים: 50 בהתחלה, שיעור חדש 10, צ׳אט לפי אורך וזמן, כלים/תכנון 2, פרסומת +3, מתנה יומית +5 | www/tokens.js, www/ads.js, www/config.js, www/index.html |
