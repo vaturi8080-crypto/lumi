@@ -31,3 +31,4 @@
 | 2026-12-11 | Refael (Claude) | פריסה לטלפון: בלי זום, בלי גלילה הצידה (כותרת), התוכן לא נכנס מתחת לפסי המערכת (SystemBars native), מסך הרשמה לא מוסתר ע"י הניווט/באנר, "ברוכים הבאים ל-Lumily AI". נכלל ב-1.5 | www/index.html, web/index.html, www/ads.js, capacitor.config.json |
 | 2026-12-11 | Refael (Claude) | AI מהיר יותר: מודל gemini-3.5-flash-lite, מעבר אוטומטי למודל אחר בעומס (429/503), /health מציג שגיאה אחרונה | server/server.js |
 | 2026-12-11 | Refael (Claude) | GitHub Action שמעיר את השרת ב-Render כל 10 דקות | .github/workflows/keep-awake.yml |
+| 2026-12-12 | Refael (Claude) | חלון "נא לעדכן גרסה" כשיש גרסה חדשה בחנות (לעדכן versionCode ב-latest.json אחרי אישור בחנות) | www/update.js, www/index.html, latest.json |
