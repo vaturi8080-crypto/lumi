@@ -5,7 +5,7 @@
 (function () {
   const C = window.LUMI_ADS || {};
   const A = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
-  const off = { view() {}, lessonDone() {}, ob() {} };
+  const off = { view() {}, lessonDone() {}, ob() {} };  // no reward() outside the app
   if (!A || C.enabled === false) { window.LumiAds = off; return; }
 
   const test = C.test !== false;
@@ -27,6 +27,12 @@
     try { await A.prepareInterstitial(opt(C.interstitial)); interReady = true; } catch (e) { interReady = false; }
   }
 
+  let rewardReady = false, rewarded = false;
+  async function prepReward() {
+    if (!C.rewarded) return;
+    try { await A.prepareRewardVideoAd(opt(C.rewarded)); rewardReady = true; } catch (e) { rewardReady = false; }
+  }
+
   const init = A.initialize({
     initializeForTesting: test,
     tagForChildDirectedTreatment: true,
@@ -35,7 +41,8 @@
   }).then(() => {
     ready = true;
     try { A.addListener('bannerAdSizeChanged', s => { bh = s && s.height || 0; pad(bannerOn ? bh : 0); }); } catch (e) {}
-    prepInter();
+    try { A.addListener('onRewardedVideoAdReward', () => { rewarded = true; }); } catch (e) {}
+    prepInter(); prepReward();
   }).catch(() => {});
 
   async function showBanner() {
@@ -56,6 +63,26 @@
   window.LumiAds = {
     view(v) { curView = v; obOpen ? hideBanner() : showBanner(); },
     ob(on) { obOpen = on; on ? hideBanner() : showBanner(); },
+    async reward() {
+      if (!C.rewarded) { // no rewarded unit yet: use the interstitial unit, reward after it closes
+        await init; if (!ready) return false;
+        if (!interReady) await prepInter();
+        if (!interReady) return false;
+        await hideBanner(); let ok = false;
+        try { await A.showInterstitial(); ok = true; } catch (e) {}
+        interReady = false; lastInter = Date.now(); showBanner(); prepInter();
+        return ok;
+      }
+      await init; if (!ready) return false;
+      if (!rewardReady) await prepReward();
+      if (!rewardReady) return false;
+      rewarded = false; rewardReady = false;
+      await hideBanner();
+      let r = null;
+      try { r = await A.showRewardVideoAd(); } catch (e) {}
+      showBanner(); prepReward(); lastInter = Date.now();
+      return rewarded || !!(r && r.amount);
+    },
     async lessonDone() {
       if (!interReady || Date.now() - lastInter < GAP_MS) return;
       await hideBanner();

@@ -306,6 +306,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 <script src="bridge.js"></script>
 <script src="ads.js"></script>
 <script src="update.js"></script>
+<script src="tokens.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -567,10 +568,11 @@ function clean(L){const s=v=>String(v==null?'':v);return{title:s(L.title).slice(
   cards:(L.cards||[]).slice(0,8).map(c=>({front:s(c.front),back:s(c.back)}))}}
 let genId=0;
 async function makeLesson(ctx,force){const key=ctx.key;S.ctx=ctx;
-  if(key&&DB.lessons[key]&&!force){S.lesson=DB.lessons[key];touch(key);go('lesson');prepNext(ctx);return}
+  if(key&&DB.lessons[key]&&!force){const CL=DB.lessons[key];if(CL._ai&&!CL._paid){if(!LumiTok.spend(10)){LumiTok.need(10);return}CL._paid=1;store()}S.lesson=CL;touch(key);go('lesson');prepNext(ctx);return}
   S.lesson=null;S.making=0;go('lesson');const my=++genId;const tick=setInterval(()=>{if(S.making<3){S.making++;if(S.view==='lesson'&&!S.lesson)renderLesson()}},2600);
   let L=null,err=null;if(!force&&ctx.key&&!ctx.free){try{const r=await fetch(`content/${LANG}/lessons/${ctx.grade}-${ctx.subj}-${ctx.ti}-${ctx.si}.json`);if(r.ok){L=clean(await r.json());if(!L.scenes.length)L=null}}catch(e){}}
-  if(!L){try{if(!AI)throw{code:'none'};L=clean(await AI.json(lessonPrompt(ctx)));if(!L.scenes.length)throw{code:'empty'}}catch(e){err=e&&e.code||'x'}}
+  if(!L&&AI&&!LumiTok.can(10)){clearInterval(tick);LumiTok.need(10);go(S.ctx&&S.ctx.free?'home':'lib');return}
+  if(!L){try{if(!AI)throw{code:'none'};L=clean(await AI.json(lessonPrompt(ctx)));if(!L.scenes.length)throw{code:'empty'};L._ai=1;L._paid=1;LumiTok.charge(10)}catch(e){err=e&&e.code||'x'}}
   clearInterval(tick);if(my!==genId)return;
   if(err==='none'||err==='offline'){L=sampleLesson();S.note=T('noAI')}else if(err){S.lesson=null;S.err=err==='rate_limited'?T('rate'):T('fail');if(S.view==='lesson')renderLesson();return}else S.note=null;
   if(!L.sample){Object.assign(L,{subj:ctx.subj||null,grade:ctx.grade,ti:ctx.ti,si:ctx.si,free:ctx.free||null});if(key){DB.lessons[key]=L;touch(key)}gain(5,true)}
@@ -586,7 +588,7 @@ function prepNext(c){if(!c||c.free||c.ti==null||!c.subj)return;const syl=DB.syl[
 function enqueue(list){for(const c of list)if(c&&c.key&&!DB.lessons[c.key]&&!PQ.some(x=>x.key===c.key))PQ.push(c);runPrep()}
 async function prepOne(c){if(DB.lessons[c.key])return;let L=null;
   try{const r=await fetch(`content/${LANG}/lessons/${c.grade}-${c.subj}-${c.ti}-${c.si}.json`);if(r.ok){L=clean(await r.json());if(!L.scenes.length)L=null}}catch(e){}
-  if(!L){if(!AI)return;L=clean(await AI.json(lessonPrompt(c)));if(!L.scenes.length)return}
+  if(!L){if(!AI)return;L=clean(await AI.json(lessonPrompt(c)));if(!L.scenes.length)return;L._ai=1}
   Object.assign(L,{subj:c.subj,grade:c.grade,ti:c.ti,si:c.si});DB.lessons[c.key]=L;DB.order=[c.key,...DB.order.filter(x=>x!==c.key)];while(DB.order.length>60)delete DB.lessons[DB.order.pop()];store()}
 async function runPrep(){if(prepping)return;prepping=true;
   while(PQ.length){const c=PQ.shift();if(!c.key.startsWith(LANG+'|'))continue;PQ.cur=c.key;if(S.view==='lib'&&S.subj)renderLib();
@@ -669,13 +671,13 @@ function renderTasks(){const b=$('#tasks');if(!b)return;b.innerHTML='';if(!DB.ta
     const x=mk('button','x','×');x.setAttribute('aria-label',T('del'));x.onclick=()=>{DB.tasks=DB.tasks.filter(z=>z!==t);store();renderTasks()};r.append(cb,mk('span',null,t.t));if(t.pri&&!t.done)r.appendChild(mk('span','urg',T('urgent')));r.appendChild(x);b.appendChild(r)})}
 function addTask(t,pri){t=String(t).trim().slice(0,120);if(!t)return;DB.tasks.push({t,done:false,pri:!!pri});store();renderTasks()}
 function showPlan(p){const box=$('#plan');if(!box)return;box.innerHTML='';const g=mk('div','plan');(p||[]).forEach(x=>{const d=mk('div');d.append(mk('span',null,String(x.task||'')),mk('small',null,String(x.tip||'')));g.append(mk('b',null,String(x.time||'')),d)});box.appendChild(g)}
-async function plan(){const open=DB.tasks.filter(t=>!t.done),box=$('#plan');if(!open.length){box.textContent=T('noOpen');return}box.textContent=T('planning');const hr=new Date().getHours();let p;
+async function plan(){const open=DB.tasks.filter(t=>!t.done),box=$('#plan');if(!open.length){box.textContent=T('noOpen');return}if(AI&&!LumiTok.spend(2)){LumiTok.need(2);return}box.textContent=T('planning');const hr=new Date().getHours();let p;
   try{if(!AI)throw 0;const r=await AI.json(`You are a productivity coach. It is now ${hr}:00. Build a realistic schedule for the rest of today for these tasks (urgent first, with short breaks): ${open.map(t=>t.t+(t.pri?' (urgent)':'')).join('; ')}. User note: ${$('#pnote').value||'none'}. Write task names and tips in ${LN[LANG]}. Use ${LANG==='us'?'12-hour times like 2:30 PM':'24-hour times like 14:30'}.
 Return JSON only: {"plan":[{"time":"","task":"","tip":"very short tip"}]}`);p=r.plan}
   catch(e){const h=Math.max(hr+1,8);p=[...open].sort((a,b)=>b.pri-a.pri).map((t,k)=>({time:String((h+k)%24).padStart(2,'0')+':00',task:t.t,tip:k?T('tip2'):T('tip1')}))}
   S.plan=p;showPlan(p)}
 const TOOLP=['Summarize the text into 5 short key points','Explain the text in simple language, as if to a 12-year-old','Rewrite it as a short, polite, professional email with a subject line','Extract a list of action items, one per line starting with "- "','Fix mistakes and improve the wording without changing the meaning','Create 5 exam review questions from the text, with short answers'];
-async function tool(i){const t=$('#wtext').value.trim(),o=$('#wout');if(!t){$('#wtext').focus();return}o.textContent=T('working');
+async function tool(i){const t=$('#wtext').value.trim(),o=$('#wout');if(!t){$('#wtext').focus();return}if(AI&&!LumiTok.spend(2)){LumiTok.need(2);return}o.textContent=T('working');
   try{if(!AI)throw 0;const r=await AI(`${TOOLP[i]}. Answer in ${LN[LANG]}, plain text, no markdown, no preamble.\n\nText:\n${t}`,{onText:({text})=>{o.textContent=text}});S.wout=r.text;o.textContent=r.text;gain(1,false)}catch(e){o.textContent=T('toolsNoAI')}}
 
 /* ---------- chat ---------- */
@@ -707,14 +709,14 @@ function bubble(m){const box=$('#msgs');if(!box)return null;
     if(typeof report==='function'){const f=mk('button',null,'⚑ '+T('report'));f.onclick=()=>report({kind:'chat',text:m.text});a.appendChild(f)}}
   box.appendChild(b);return b}
 
-async function csend(){const q=$('#cq').value.trim();if((!q&&!img)||cbusy)return;cbusy=true;const im=img;img=null;$('#cimg').value='';$('#attach').hidden=true;$('#cq').value='';
+async function csend(){const q=$('#cq').value.trim();if((!q&&!img)||cbusy)return;if(AI&&!LumiTok.can(1)){LumiTok.need(1);return}const t0=Date.now();cbusy=true;const im=img;img=null;$('#cimg').value='';$('#attach').hidden=true;$('#cq').value='';
   const um={role:'user',text:q||T('imgQ'),img:im?URL.createObjectURL(im):null};log.push(um);bubble(um);window.scrollTo(0,document.body.scrollHeight);chat.push({role:'user',content:um.text});
   const ms=chat.slice(-14).map(x=>({...x}));if(ms[0].role!=='user')ms.shift();ms[0].content=sys()+'\n\n---\n\n'+ms[0].content;
   const am={role:'assistant',text:'…'};log.push(am);let b=bubble(am);pend=null;
   try{if(!AI)throw{code:'none'};const opts={cache:false,tools:TOOLS,onText:({text})=>{am.text=text;if(b&&b.isConnected){const bd=b.querySelector('.body');if(bd)bd.innerHTML=md(text)}}};
     if(im){const l=await AI.limits().catch(()=>null);if(l&&l.images)opts.images=[im]}am.text=(await AI(ms,opts)).text}
   catch(e){am.text=e&&e.text?e.text:e&&e.code==='rate_limited'?T('rate'):T('chatNoAI')}
-  am.ai=!!AI;chat.push({role:'assistant',content:am.text});if(pend){am.lesson=pend;pend=null}cbusy=false;gain(1,false);
+  am.ai=!!AI;if(AI&&am.text)LumiTok.charge(LumiTok.chatCost((q||'').length+am.text.length+(im?600:0),Date.now()-t0));chat.push({role:'assistant',content:am.text});if(pend){am.lesson=pend;pend=null}cbusy=false;gain(1,false);
   if(S.view==='chat'){$('#msgs').innerHTML='';log.forEach(m=>bubble(m))}
   if((voice||speakOn)&&TTS)TTS.speak(am.text.slice(0,1900),{language:LC[LANG],...vopt()}).catch(()=>{});voice=false}
 
