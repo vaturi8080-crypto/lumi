@@ -6,10 +6,10 @@
   var d; try{d=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!d||typeof d.n!=='number')d={n:START,day:''};
   function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}paint()}
-  function paint(){var c=document.getElementById('tok');if(c)c.textContent='🪙 '+d.n}
+  function paint(){var c=document.getElementById('tok'),t='🪙 '+d.n;if(c&&c.textContent!==t)c.textContent=t}
   function bump(){var c=document.getElementById('tok');if(!c)return;c.animate&&c.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:450})}
   function chip(){
-    if(document.getElementById('tok'))return paint();
+    if(document.getElementById('tok'))return;
     var r=document.querySelector('.tools-r');if(!r)return;
     var b=document.createElement('button');b.id='tok';b.className='chipx';b.setAttribute('aria-label','Tokens');
     b.style.cssText='background:linear-gradient(135deg,#FFE27A,#FFB938);color:#5a3b00;flex:0 0 auto';
@@ -49,6 +49,6 @@
     open:function(){modal(L('הטוקנים שלך','Your tokens'),L('משתמשים בטוקנים כדי ליצור שיעורים ולדבר עם ה-AI.','Tokens let you create lessons and chat with the AI.'))}
   };
   function daily(){var t=new Date().toISOString().slice(0,10);if(d.day===t)return;var first=!d.day;d.day=t;if(!first){d.n+=DAILY;setTimeout(function(){toastT(L('🎁 מתנה יומית: +'+DAILY+' טוקנים','🎁 Daily gift: +'+DAILY+' tokens'));bump()},1500)}save()}
-  function boot(){chip();daily();new MutationObserver(chip).observe(document.body,{childList:true,subtree:true})}
+  function boot(){chip();daily();var hdr=document.querySelector('header')||document.body;new MutationObserver(function(){if(!document.getElementById('tok'))chip()}).observe(hdr,{childList:true,subtree:true})}
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
 })();
