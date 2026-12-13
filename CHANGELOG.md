@@ -34,3 +34,4 @@
 | 2026-12-12 | Refael (Claude) | חלון "נא לעדכן גרסה" כשיש גרסה חדשה בחנות (לעדכן versionCode ב-latest.json אחרי אישור בחנות) | www/update.js, www/index.html, latest.json |
 | 2026-12-12 | Refael (Claude) | טוקנים: 50 בהתחלה, שיעור חדש 10, צ׳אט לפי אורך וזמן, כלים/תכנון 2, פרסומת +3, מתנה יומית +5 | www/tokens.js, www/ads.js, www/config.js, www/index.html |
 | 2026-12-13 | Refael (Claude) | תיקון: חלון הטוקנים יכול היה להיכנס ללולאה ולהקפיא את המסך | www/tokens.js |
+| 2026-12-13 | Refael (Claude) | גרסה 1.6 (versionCode 7) | android/app/build.gradle, www/update.js, CLAUDE.md |
