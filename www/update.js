@@ -1,6 +1,6 @@
 /* בודק אם יש גרסה חדשה בחנות ומציג "נא לעדכן גרסה". לעדכון: מעלים את versionCode ב-latest.json בריפו אחרי שהגרסה אושרה בחנות. */
 (function(){
-  var CUR = 6; // = versionCode in android/app/build.gradle
+  var CUR = 7; // = versionCode in android/app/build.gradle
   if(!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())) return;
   var he = /^(he|iw)/i.test(document.documentElement.lang||navigator.language||'');
   fetch('https://vaturi8080-crypto.github.io/lumi/latest.json?t='+Date.now(),{cache:'no-store'})
